@@ -1,0 +1,130 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>El misterio del libro azul</title><style>
+:root{--ink:#152e49;--blue:#254d95;--gold:#ffcf54;--paper:#fffaf0}*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:var(--ink);font:17px/1.55 'Atkinson Hyperlegible Next',Arial,sans-serif}main{max-width:1160px;margin:auto;padding:clamp(12px,3vw,34px)}button,select{font:inherit}button,.entrega{cursor:pointer;background:var(--blue);color:white;font-weight:750;border:0;border-radius:12px;padding:12px 20px;text-decoration:none;display:inline-block}button:focus-visible,a:focus-visible,summary:focus-visible{outline:4px solid #e57520;outline-offset:3px}[hidden]{display:none!important}.mast{display:flex;align-items:center;gap:10px;font-weight:800;padding:0 4px 12px}.seal{display:grid;place-items:center;background:#213e71;color:#ffcd4a;border-radius:10px;width:38px;height:38px;font-size:20px}.mast small{margin-left:auto;color:#526581}.hero{overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:24px;padding:clamp(22px,4vw,54px);border-radius:24px;color:white;background:radial-gradient(ellipse at 90% 120%,#557dbb,transparent 63%),linear-gradient(110deg,#102e56,#254887 70%,#304c7e);box-shadow:0 8px 24px #20365022}.hero h1{font:800 clamp(38px,5vw,65px)/1 Georgia,serif;letter-spacing:-.04em;margin:10px 0 14px}.hero p{max-width:39ch;color:#eef4ff}.hero small,.panel small{font-weight:800;letter-spacing:.12em;font-size:12px}.hero small{color:#ffd87a}.gold{background:var(--gold);color:#252c39;box-shadow:0 3px 0 #ba8b30}.photo{position:relative;transform:rotate(2deg);padding:9px 9px 6px;background:#fff8e5;color:#334051;box-shadow:5px 9px 0 #091d4266;margin:5px auto;width:min(100%,430px)}.photo:before{content:'';z-index:2;position:absolute;top:-8px;left:34%;width:32%;height:21px;background:#f2d794e6;transform:rotate(-6deg)}figcaption{font:italic 15px Georgia,serif;padding:7px}.scene{height:clamp(150px,19vw,225px);overflow:hidden;position:relative;background:repeating-linear-gradient(90deg,transparent 0 19%,#53747d44 19.5% 20%),linear-gradient(#b8e1dc 0 52%,#6b9393 52% 54%,#b7b2a0 54% 100%)}.sign{position:absolute;top:10%;left:6%;background:#fadd9e;color:#374352;padding:3px 10px;font:700 12px Georgia;transform:rotate(-4deg)}.desk{position:absolute;left:13%;top:59%;width:68%;height:7%;background:#985b38;border-top:5px solid #ebad70;box-shadow:0 3px 0 #69432f}.desk:before,.desk:after{content:'';position:absolute;top:100%;height:48px;width:9px;background:#725240}.desk:before{left:7%}.desk:after{right:8%}.crate{position:absolute;left:34%;bottom:41%;width:34%;height:22%;background:repeating-linear-gradient(#b87842 0 8px,#905930 9px 10px);border:3px solid #7a512f}.crate:before{content:'';position:absolute;left:8%;bottom:100%;width:17%;height:28px;background:#275298;box-shadow:10px 2px #eeac44,20px -3px #bf534d,30px 4px #328c8a;transform:rotate(-7deg)}.crate:after{content:'Intercambio';position:absolute;top:16%;left:9%;background:#fff1ca;color:#433a30;padding:0 5px;font:italic clamp(11px,1.4vw,16px) Georgia}.mark{position:absolute;right:8%;bottom:9%;width:18%;height:12%;border-bottom:5px solid #476776;border-radius:50%;transform:rotate(-21deg)}.status{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:18px 0;background:white;padding:12px 18px;border-radius:14px}.status progress{accent-color:#2869a1;max-width:100%;flex:1;min-width:80px;height:13px}.clues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 20px}.clue{border-radius:14px;padding:16px;background:#fff;border-top:4px solid var(--accent);box-shadow:0 3px 13px #18304a10}.clue strong,.clue small{display:block}.clue small{color:#53637b}.clue p{margin:6px 0 0;font-size:15px}.token{float:right;font-size:24px}.panel{border-radius:16px;background:#fff;padding:clamp(18px,4vw,40px);border:1px solid #dbdfeb}.panel>p{max-width:72ch}.panel small{color:#775324}h2{font:700 clamp(25px,3vw,36px)/1.14 Georgia,serif;margin:8px 0 18px}.boardtitle{font-size:23px;margin:20px 0 8px}nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}nav button{background:white;color:var(--blue);border:1px solid #bbcadc;font-size:15px}nav button[aria-pressed=true]{background:#244987;color:white}nav button:disabled{color:#687582;background:#e7ebf1;cursor:default}aside,fieldset{margin:18px 0;padding:14px 18px;background:#fff4d9;border:0;border-left:5px solid #e3a64a}fieldset{background:#eff4fb;border-color:#688ec1}fieldset label,output{display:block;padding:5px}select{max-width:100%}summary{cursor:pointer;font-weight:bold}details{margin:14px 0}h3{margin:5px 0}.panel a{background:#185c78} @media(max-width:650px){.hero{grid-template-columns:1fr}.photo{width:min(85%,330px)}.clues{grid-template-columns:1fr}.mast small{font-size:11px}.status{gap:7px}.hero h1{font-size:40px}}
+#examen{max-width:1080px;margin:0 auto;padding:16px;background:white}.cuaderno textarea{display:block;width:100%;margin:8px 0;padding:12px;border:1px solid #927538;border-radius:8px;resize:vertical;min-height:6em;font:inherit;background:#fff;color:#172c48}.cuaderno label{display:block}.cuaderno textarea:focus-visible{outline:3px solid #244987}.cuaderno h4{margin:12px 0 0}.cuaderno .borrador{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0}.cuaderno small{letter-spacing:normal}.cuaderno{padding:16px;background:#fff5dc;margin:16px 0}</style></head><body><p id="aviso-local" role="status" hidden>Este navegador no pudo guardar tu avance para otro día. Mantén abierta esta pestaña.</p><main><div class="mast"><span class="seal" aria-hidden="true">✦</span> Detectives de lectura <small>ESPAÑOL · 5.º A</small></div><header class="hero"><div><small>EXPEDIENTE DE LA FERIA</small><h1>El misterio del libro azul</h1><p>A las ocho había doce libros. Ahora quedan once. ¿Qué pasó mientras Mara estaba fuera?</p><button id="open" class="gold">Abrir el expediente →</button></div><figure class="photo"><div class="scene" role="img" aria-label="Escena del patio: una caja de libros sobre una mesa y una marca húmeda en forma de media luna en el suelo."><span class="sign">Feria del libro</span><i class="desk"></i><i class="crate"></i><i class="mark"></i></div><figcaption>Patio de la escuela · La mesa de intercambio</figcaption></figure></header><div class="status"><strong>Mi investigación</strong><progress value="0" max="3" aria-label="Capítulos leídos"></progress><span id="count" aria-live="polite">0 de 3 capítulos leídos</span></div><h2 class="boardtitle">Mi tablero de pistas</h2><div class="clues"><div class="clue" style="--accent:#499fbd"><span class="token" aria-hidden="true">◇</span><small>Capítulo 1</small><strong>Pista por descubrir</strong><p>Se revela al terminar este capítulo.</p></div><div class="clue" style="--accent:#e3a742"><span class="token" aria-hidden="true">◇</span><small>Capítulo 2</small><strong>Pista por descubrir</strong><p>Se revela al terminar este capítulo.</p></div><div class="clue" style="--accent:#c46a71"><span class="token" aria-hidden="true">◇</span><small>Capítulo 3</small><strong>Pista por descubrir</strong><p>Se revela al terminar este capítulo.</p></div></div><nav hidden aria-label="Partes del caso"><button data-go="0" aria-controls="p0" aria-pressed="false" style="--color:#2684ba"><span>Capítulo 1</span>La feria</button><button data-go="1" aria-controls="p1" aria-pressed="false" style="--color:#904bbc"><span>Capítulo 2</span>La huella</button><button data-go="2" aria-controls="p2" aria-pressed="false" style="--color:#e18932"><span>Capítulo 3</span>El hallazgo</button><button data-go="3" aria-controls="p3" aria-pressed="false" style="--color:#18938c"><span>Práctica</span>Tablero de pistas</button><button hidden data-go="4" aria-controls="p4" aria-pressed="false" style="--color:#d85c63"><span>Evaluación</span>Resolver el caso</button></nav><section class="panel" hidden id="p0"><small>LECTURA · CAPÍTULO 1 DE 3</small><h2 tabindex="-1">Once libros en la caja</h2><p>El viernes de la feria del libro, a Mara le tocó cuidar la mesa de intercambio de quinto grado. Debajo de la mesa había dos cajas: una de libros para cambiar y otra de libros para devolver a la biblioteca. A las ocho, su compañero Nico escribió en la pizarra: «Doce libros para cambiar». Después dibujó una estrella junto al título que más le gustaba: La isla de papel.</p><p>El patio olía a tierra mojada. Como la mesa cojeaba, Mara había puesto un pedazo de cartón doblado bajo una pata. Mientras ordenaba los separadores, un niño pequeño le pidió ayuda para encontrar el baño. Mara dejó las cajas debajo de la mesa y lo acompañó hasta el pasillo.</p><p>Al regresar, encontró a Nico contando los libros del intercambio. Había once. La isla de papel ya no estaba. Junto a la mesa, Mara vio una marca húmeda con forma de media luna. En el otro extremo del patio, Leo, un alumno de tercero, llevaba un libro azul bajo el brazo. La isla de papel también tenía la cubierta azul. Nico dio un paso hacia Leo. Mara lo detuvo: «Antes de preguntarle por el libro, averigüemos qué pasó aquí».</p><aside class="cuaderno"><small>MI CUADERNO DE DETECTIVE</small><h3>Mi primera idea</h3><label for="nota1">¿Qué vio Mara? ¿Qué cree Nico que pasó? Escribe una idea que todavía tengan que comprobar.</label><textarea id="nota1" rows="3" placeholder="Mara vio… Nico cree que…"></textarea><small>Nota personal · Sin puntaje</small></aside><button data-next="1">Guardar pista y continuar →</button></section><section class="panel" hidden id="p1"><small>LECTURA · CAPÍTULO 2 DE 3</small><h2 tabindex="-1">La huella junto a la mesa</h2><p>Mara se agachó. El cartón que sostenía la pata estaba empapado y aplastado. En la caja del intercambio faltaba una de las dos asas de cuerda. La caja de las devoluciones, que antes estaba a su lado, había quedado detrás de la mesa. Mara anotó las tres cosas en el reverso de un separador. Junto a la marca del suelo dibujó un signo de pregunta.</p><p>Nico alcanzó a Leo junto al bebedero. «¿Qué estás leyendo?», le preguntó. Leo giró el libro. En la cubierta decía Los viajes de una gota. Se lo había prestado su maestra. Nico volvió al puesto sin decir nada. Borró del separador de Mara las palabras «libro azul», pero ella volvió a escribirlas. «Déjalas y pon el título al lado. Si las borras, mañana no recordaremos por qué cambiamos de idea».</p><p>A las ocho y veinte llegó Julia con el carrito de la biblioteca. Una de las ruedas se atascaba. Para hacerla girar, Julia movió el carrito de lado y dejó otra media luna en el suelo. Mara comparó las dos marcas. Ahora sabía qué podía haber dejado la primera. Todavía le faltaba averiguar cómo había salido el libro de la caja.</p><aside class="cuaderno"><small>MI CUADERNO DE DETECTIVE</small><h3>Una pista que cambió mi idea</h3><label for="nota2">Julia mueve el carrito y deja otra media luna. ¿Qué te ayuda a explicar esa marca? ¿Qué falta por descubrir?</label><textarea id="nota2" rows="3" placeholder="Ahora pienso que… Todavía me pregunto…"></textarea><small>Nota personal · Sin puntaje</small></aside><button data-next="2">Guardar pista y continuar →</button></section><section class="panel" hidden id="p2"><small>LECTURA · CAPÍTULO 3 DE 3</small><h2 tabindex="-1">Una nota entre las páginas</h2><p>Julia les contó que, unos minutos antes, había encontrado varios libros en el suelo. Había recogido los que estaban junto a la caja de devoluciones y los había llevado en el carrito. No recordaba sus títulos. Los tres fueron a la biblioteca. Sobre el mostrador había cuatro libros. Ninguno tenía cubierta azul.</p><p>—Aquí solo están los que ya revisé —dijo la bibliotecaria—. Los demás siguen en la parte de abajo del carrito.</p><p>Nico se arrodilló. Entre dos diccionarios encontró La isla de papel. De sus páginas sobresalía el separador de la feria. Mara abrió el libro y leyó la nota que ella misma había escrito esa mañana: «Para cambiar por otro cuento». El libro había llegado a la biblioteca con las devoluciones.</p><p>De vuelta en el patio, Nico dibujó en la pizarra una mesa que se inclinaba, una caja que se abría y un carrito que se alejaba. Mara señaló los dos primeros dibujos. «Pudo pasar así, pero nadie vio caer la caja. Del viaje en el carrito sí tenemos cómo estar seguros». Nico encerró los dos primeros dibujos entre signos de pregunta. Luego fijaron a cada caja un letrero grande. Esta vez, antes de anotar el número de libros, comprobaron que la mesa estuviera firme.</p><aside class="cuaderno"><small>MI CUADERNO DE DETECTIVE</small><h3>Lo que pienso al cerrar el caso</h3><details><summary>Volver a leer mi primera idea</summary><p class="borrador" data-copia="1"></p></details><label for="nota3">Relee tu primera idea. ¿Qué cambiaste o confirmaste? Cuenta qué detalle del cuento te ayudó.</label><textarea id="nota3" rows="3" placeholder="Al principio pensaba… Ahora creo… porque…"></textarea><small>Nota personal · Sin puntaje</small></aside><button data-finish>Terminé la lectura · Guardar última pista</button></section><section id="p3" class="panel" hidden><small>PRÁCTICA SIN NOTA</small><h2 tabindex="-1">Tablero de pistas</h2><p>Ensaya con estas tres preguntas antes de entregar tu investigación.</p>
+<fieldset><h3>Elige la mejor pregunta</h3><p>Quieres saber si alguien vio caer el cuento. ¿Qué le preguntarías a Julia?</p><label><input name="q1" type="radio" value="0"> ¿De qué color eran las cajas?</label><label><input name="q1" type="radio" value="1"> ¿Ya estaban los libros en el suelo cuando llegaste?</label><label><input name="q1" type="radio" value="2"> ¿Cuántos diccionarios llevaba el carrito?</label><button data-check="0">Comprobar</button><output aria-live="polite"></output></fieldset>
+<fieldset><h3>Verdadero o falso</h3><p>Al ver el libro azul bajo el brazo de Leo, Nico ya podía saber qué cuento era.</p><label><input name="q2" type="radio" value="0"> Verdadero</label><label><input name="q2" type="radio" value="1"> Falso</label><button data-check="1">Comprobar</button><output aria-live="polite"></output></fieldset>
+<fieldset><h3>Une cada frase con su pareja</h3><p>¿Qué se observó y qué pudo haber pasado?</p><label>«La caja perdió un asa». <select><option value="">Elige</option><option value="o">Se observó</option><option value="p">Pudo pasar</option></select></label><label>«La caja cayó al inclinarse la mesa». <select><option value="">Elige</option><option value="o">Se observó</option><option value="p">Pudo pasar</option></select></label><button data-check="2">Comprobar el pareo</button><output aria-live="polite"></output></fieldset><aside><strong>Evaluación de 5.º A</strong><p id="estado-entrega" aria-live="polite"></p><button id="retomar">Continuar la lectura →</button><button hidden id="form-practica" data-go="4">Ir a la evaluación →</button></aside></section>
+<section class="panel" id="p4" hidden><h2 tabindex="-1">¿Listo para resolver el caso?</h2><p>Ya reuniste las tres pistas. Puedes repasar el cuento una última vez. Al pulsar «Empezar la evaluación», se cerrará el expediente.</p><div class="cuaderno"><h3>Mis notas del caso</h3><h4>1. Mi primera idea</h4><p class="borrador" data-copia="1"></p><h4>2. Una pista que cambió mi idea</h4><p class="borrador" data-copia="2"></p><h4>3. Lo que pienso al cerrar el caso</h4><p class="borrador" data-copia="3"></p></div><button data-go="0">Repasar la lectura</button> <button class="gold" id="empezar">Empezar la evaluación</button></section>
+<details><summary>Diccionario del caso</summary><p><b>Cojeaba:</b> la mesa se movía porque una pata no apoyaba bien. <b>Asa:</b> parte por donde se agarra una caja. <b>Mostrador:</b> mueble donde se atiende a las personas.</p></details></main><section id="examen" hidden><small>EVALUACIÓN · 5.º A</small><h2 tabindex="-1">Resuelve el caso</h2><p>Completa el formulario con tu cuenta del colegio y pulsa <b>Enviar</b> al terminar. Si Google te pide iniciar sesión o el formulario no carga aquí, usa este botón.</p><a class="entrega" href="https://docs.google.com/forms/d/e/1FAIpQLSdNdHprT4JUJSqLQSBZJx_G4Jd9gyUf0HbmkCjQFauOAWQMoQ/viewform?usp=sharing&amp;ouid=106086835318922142283" target="_blank" rel="noopener">Abrir el formulario en otra pestaña ↗</a><iframe id="evaluacion" title="Evaluación de lectura de quinto grado" data-src="https://docs.google.com/forms/d/e/1FAIpQLSdNdHprT4JUJSqLQSBZJx_G4Jd9gyUf0HbmkCjQFauOAWQMoQ/viewform?embedded=true" style="display:block;width:100%;height:85vh;min-height:540px;border:0;margin-top:18px"></iframe></section><script>
+function leer(clave){
+ try{
+  const valor=localStorage.getItem(clave);
+  if(valor!==null)return valor;
+ }catch{document.getElementById('aviso-local').hidden=false;}
+ try{
+  const anterior=sessionStorage.getItem(clave);
+  if(anterior!==null)guardar(clave,anterior);
+  return anterior;
+ }catch{return null;}
+}
+function guardar(clave,valor){
+ try{localStorage.setItem(clave,valor);}
+ catch{
+  document.getElementById('aviso-local').hidden=false;
+  try{sessionStorage.setItem(clave,valor);}catch{}
+ }
+}
+const claveAvance='mda-libro-azul-5-avance-v1';
+let avance;
+try{avance=JSON.parse(leer(claveAvance));}catch{}
+
+// Cada capítulo mantiene su propio borrador en esta pestaña.
+document.querySelectorAll('.cuaderno textarea').forEach((campo, indice)=>{
+ const numero=indice+1;
+ const clave='mda-libro-azul-5-nota-'+numero;
+ const copias=document.querySelectorAll('[data-copia="'+numero+'"]');
+ function mostrarNota(){
+  const texto=campo.value.trim() || 'Todavía no has escrito una nota en este capítulo.';
+  copias.forEach(copia=>{copia.textContent=texto;});
+ }
+ campo.value=leer(clave) || '';
+ mostrarNota();
+ campo.addEventListener('input',()=>{
+  mostrarNota();
+  guardar(clave,campo.value);
+ });
+});
+const panels=document.querySelectorAll('.panel');
+const cards=document.querySelectorAll('.clue');
+const nav=document.querySelector('nav');
+const clues=[
+ ['📘','La cubierta azul','¿Qué te dice el color del libro y qué tendrías que comprobar?'],
+ ['☾','La huella de media luna','¿Qué observó Mara para relacionar la marca con el carrito?'],
+ ['✉','El papelito','¿Qué te permite comprobar la nota que sobresalía del cuento?']
+];
+let completed=Number.isInteger(avance?.completados) && avance.completados>=0 && avance.completados<=3 ? avance.completados : 0;
+let enEvaluacion=false;
+const claveSesion='mda-libro-azul-5-evaluacion-v1';
+function abrirEvaluacion(){
+ enEvaluacion=true;
+ document.querySelector('main').hidden=true;
+ const examen=document.getElementById('examen');
+ examen.hidden=false;
+ const form=document.getElementById('evaluacion');
+ if(!form.hasAttribute('src'))form.src=form.dataset.src;
+ examen.querySelector('h2').focus();
+}
+document.getElementById('empezar').onclick=()=>{
+ if(completed!==3)return;
+ guardar(claveSesion,'1');
+ abrirEvaluacion();
+};
+if(leer(claveSesion)==='1')abrirEvaluacion();
+const retomar=document.getElementById('retomar');
+retomar.onclick=()=>show(Math.min(completed,2));
+function update(){
+ const pendiente=completed<3;
+ retomar.hidden=!pendiente;
+ document.getElementById('form-practica').hidden=pendiente;
+ document.getElementById('estado-entrega').textContent=pendiente
+  ? 'Has completado '+completed+' de 3 capítulos. Continúa con el capítulo '+(completed+1)+' para desbloquear la evaluación.'
+  : 'Has completado los tres capítulos. Ya puedes entregar tu investigación.';
+
+ document.querySelector('progress').value=completed;
+ document.querySelector('#count').textContent=completed+' de 3 capítulos leídos';
+ cards.forEach((card,i)=>{
+  if(i>=completed)return;
+  const [icon,title,question]=clues[i];
+  card.querySelector('.token').textContent=icon;
+  card.querySelector('strong').textContent=title;
+  card.querySelector('p').textContent=question;
+ });
+ nav.querySelectorAll('button').forEach((btn,i)=>{btn.disabled=i<3&&i>completed;});
+ document.querySelectorAll('[data-go="4"]').forEach(btn=>btn.hidden=completed<3);
+}
+function show(n){
+ if((n<3 && n>completed)||(n===4 && completed<3))return;
+ if(enEvaluacion)return;
+ guardar(claveAvance,JSON.stringify({completados:completed,panel:n}));
+ nav.hidden=false;
+ document.querySelector('#open').textContent='Volver al expediente →';
+ panels.forEach((p,i)=>p.hidden=i!==n);
+ nav.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+ panels[n].querySelector('h2').focus();
+}
+document.querySelector('#open').onclick=()=>show(Math.min(completed,2));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(Number(b.dataset.go)));
+function finish(chapter){
+ if(chapter>completed+1)return;
+ completed=Math.max(completed,chapter);
+ update();
+ show(chapter===3?4:chapter);
+}
+document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>finish(Number(b.dataset.next)));
+document.querySelector('[data-finish]').onclick=()=>finish(3);
+update();
+if(!enEvaluacion && Number.isInteger(avance?.panel) && avance.panel>=0 && avance.panel<panels.length)show(avance.panel);
+document.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>{
+ const field=b.closest('fieldset'), type=Number(b.dataset.check);
+ let ready,correct;
+ if(type===2){
+  const vals=Array.from(field.querySelectorAll('select'),s=>s.value);
+  ready=vals.every(Boolean);correct=vals[0]==='o'&&vals[1]==='p';
+ }else{
+  const choice=field.querySelector(':checked');ready=Boolean(choice);correct=ready&&choice.value==='1';
+ }
+ const yes=['¡Sí! Así averiguas si Julia vio la caída o si llegó después.','Exacto. El color coincidía, pero el título podía ser distinto.','¡Bien! Mara vio el asa rota. La caída de la caja es una explicación posible.'];
+ const hint=['Busca una pregunta que aclare en qué momento llegó Julia.','Recuerda qué descubrió Nico cuando Leo giró el libro.','Piensa qué pudo ver Mara al agacharse y qué nadie vio ocurrir.'];
+ field.querySelector('output').textContent=!ready?'Elige una respuesta en cada espacio.':correct?yes[type]:hint[type]+' Vuelve a intentarlo.';
+});
+</script></body></html>

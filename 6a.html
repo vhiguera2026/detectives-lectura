@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El caso de la cápsula del tiempo · Detectives de lectura 6.º A</title>
+<style>
+:root{
+  --ink:#14273d;
+  --muted:#52657d;
+  --navy:#17355c;
+  --blue:#245094;
+  --gold:#f6c445;
+  --gold-deep:#b8861e;
+  --paper:#fffdf7;
+  --bg:#f1f5fa;
+  --card:#ffffff;
+  --border:#d8e1ee;
+  --ok-bg:#e9f7ef;
+  --ok-border:#2d8a5b;
+  --ok-ink:#165436;
+  --warn-bg:#fff5e0;
+  --warn-border:#d98b1c;
+  --warn-ink:#7a4806;
+  --accent:#245094;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.6 'Segoe UI',Roboto,system-ui,-apple-system,Arial,sans-serif;
+}
+main{
+  max-width:1120px;
+  margin:0 auto;
+  padding:clamp(14px,3vw,32px);
+}
+button,select,textarea{font:inherit}
+button,.entrega{
+  cursor:pointer;
+  background:var(--blue);
+  color:#fff;
+  font-weight:700;
+  border:0;
+  border-radius:12px;
+  padding:11px 19px;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transition:transform .12s ease,filter .12s ease,background .15s ease;
+}
+button:hover:not(:disabled),.entrega:hover{filter:brightness(1.06)}
+button:active:not(:disabled),.entrega:active{transform:translateY(1px)}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{
+  outline:3px solid #e07119;
+  outline-offset:3px;
+}
+[hidden]{display:none!important}
+
+/* Cabecera institucional */
+.mast{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  padding:0 4px 14px;
+  flex-wrap:wrap;
+}
+.seal{
+  display:grid;
+  place-items:center;
+  background:var(--navy);
+  color:var(--gold);
+  border-radius:10px;
+  width:38px;
+  height:38px;
+  font-size:19px;
+  flex-shrink:0;
+}
+.mast-title{font-size:18px;letter-spacing:-.01em}
+.mast small{
+  margin-left:auto;
+  color:var(--muted);
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  font-size:12px;
+}
+
+/* Portada Hero */
+.hero{
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:1.1fr .95fr;
+  align-items:center;
+  gap:26px;
+  padding:clamp(22px,4vw,48px);
+  border-radius:24px;
+  color:#fff;
+  background:
+    radial-gradient(ellipse at 92% 118%,#4a7cc2,transparent 62%),
+    linear-gradient(115deg,#0f294a,#1e447d 65%,#2b548f);
+  box-shadow:0 10px 28px rgba(15,41,74,.18);
+}
+.hero small,.panel small,#examen small{
+  display:inline-block;
+  font-weight:800;
+  letter-spacing:.12em;
+  font-size:12px;
+  text-transform:uppercase;
+}
+.hero small{color:#ffd978}
+.hero h1{
+  font:800 clamp(32px,4.6vw,56px)/1.05 Georgia,'Times New Roman',serif;
+  letter-spacing:-.03em;
+  margin:10px 0 14px;
+}
+.hero p{
+  max-width:44ch;
+  color:#eaf2ff;
+  margin:0 0 22px;
+}
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+}
+.gold{
+  background:var(--gold);
+  color:#1f2836;
+  box-shadow:0 3px 0 var(--gold-deep);
+}
+.ghost-light{
+  background:rgba(255,255,255,.14);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.28);
+}
+
+/* Fotografía ilustrada con SVG/CSS puro (sin enlaces externos) */
+.photo{
+  position:relative;
+  transform:rotate(1.6deg);
+  padding:10px 10px 8px;
+  background:#fff8e8;
+  color:#334051;
+  box-shadow:6px 10px 0 rgba(9,25,54,.38);
+  margin:6px auto;
+  width:min(100%,430px);
+  border-radius:4px;
+}
+.photo:before{
+  content:'';
+  z-index:2;
+  position:absolute;
+  top:-9px;
+  left:35%;
+  width:30%;
+  height:20px;
+  background:rgba(243,216,149,.9);
+  transform:rotate(-5deg);
+}
+.scene{
+  width:100%;
+  aspect-ratio:16/10;
+  border-radius:2px;
+  overflow:hidden;
+  background:#d9e8e4;
+}
+.scene svg{display:block;width:100%;height:100%}
+.photo figcaption{
+  font:italic 14px/1.35 Georgia,serif;
+  padding:8px 4px 2px;
+  color:#3b495c;
+}
+
+/* Barra de progreso */
+.status{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+  margin:18px 0;
+  background:var(--card);
+  padding:14px 18px;
+  border-radius:14px;
+  border:1px solid var(--border);
+}
+.status progress{
+  accent-color:var(--blue);
+  flex:1;
+  min-width:120px;
+  height:13px;
+}
+.status-meta{
+  font-size:15px;
+  color:var(--muted);
+  font-weight:600;
+}
+
+/* Tablero de pistas */
+.boardtitle{
+  font:700 22px/1.2 Georgia,serif;
+  margin:22px 0 10px;
+}
+.clues{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin:10px 0 22px;
+}
+.clue{
+  border-radius:14px;
+  padding:16px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-top:4px solid var(--accent);
+  box-shadow:0 3px 12px rgba(20,39,61,.06);
+  transition:transform .15s ease;
+}
+.clue.unlocked{background:var(--paper)}
+.clue strong,.clue small{display:block}
+.clue small{
+  color:var(--muted);
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  font-size:11px;
+}
+.clue strong{margin-top:4px;font-size:16px}
+.clue p{margin:6px 0 0;font-size:14.5px;color:#334860;line-height:1.45}
+.token{float:right;font-size:22px;line-height:1}
+
+/* Navegación por capítulos */
+nav{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:14px 0 16px;
+}
+nav button{
+  background:#fff;
+  color:var(--ink);
+  border:1.5px solid var(--border);
+  border-left:5px solid var(--color,var(--blue));
+  font-size:14.5px;
+  padding:9px 14px;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:1px;
+  font-weight:700;
+}
+nav button span{
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.07em;
+  color:var(--muted);
+  font-weight:800;
+}
+nav button[aria-pressed="true"]{
+  background:var(--color,var(--blue));
+  border-color:var(--color,var(--blue));
+  color:#fff;
+}
+nav button[aria-pressed="true"] span{color:rgba(255,255,255,.88)}
+nav button:disabled{
+  color:#7c8b9c;
+  background:#e9eef5;
+  border-color:#d5deea;
+  border-left-color:#b8c4d4;
+  cursor:not-allowed;
+}
+
+/* Paneles de lectura y práctica */
+.panel{
+  border-radius:18px;
+  background:var(--card);
+  padding:clamp(20px,4vw,38px);
+  border:1px solid var(--border);
+  box-shadow:0 4px 16px rgba(20,39,61,.05);
+}
+.panel small{color:#8c5b15}
+.panel h2,#examen h2{
+  font:700 clamp(24px,3vw,34px)/1.16 Georgia,serif;
+  margin:8px 0 16px;
+  color:var(--navy);
+}
+.story p{
+  max-width:72ch;
+  margin:0 0 14px;
+}
+.pause-box{
+  margin:22px 0;
+  padding:16px 20px;
+  background:#fff7e3;
+  border-left:5px solid #e0a030;
+  border-radius:0 12px 12px 0;
+}
+.pause-box h3{
+  margin:0 0 8px;
+  font-size:16px;
+  color:#6c4308;
+}
+.pause-box ul{
+  margin:0 0 12px;
+  padding-left:20px;
+}
+.pause-box li{margin-bottom:5px;font-size:15.5px}
+
+/* Libreta de detective (metacognición) */
+.notebook{
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed #dfbe78;
+}
+.notebook label{
+  display:block;
+  font-weight:700;
+  font-size:14.5px;
+  color:#5c3a08;
+  margin-bottom:6px;
+}
+.notebook textarea{
+  width:100%;
+  min-height:78px;
+  padding:10px 12px;
+  border:1px solid #d9c089;
+  border-radius:10px;
+  background:#fffdf8;
+  color:var(--ink);
+  resize:vertical;
+  font-size:15px;
+}
+.note-saved{
+  font-size:12.5px;
+  color:#6c5222;
+  margin-top:4px;
+  min-height:18px;
+}
+.recap-notes{
+  margin:14px 0 4px;
+  padding:12px 14px;
+  background:#fffdf6;
+  border:1px solid #e6d19e;
+  border-radius:10px;
+  font-size:14.5px;
+}
+.recap-notes strong{display:block;margin-bottom:6px;color:#5c3a08}
+.recap-notes p{margin:4px 0;color:#3d4d61}
+
+/* Práctica formativa */
+fieldset{
+  margin:18px 0;
+  padding:18px 20px;
+  background:#f4f8fd;
+  border:1px solid #d4e2f4;
+  border-left:5px solid #3c72b8;
+  border-radius:0 12px 12px 0;
+}
+fieldset h3{margin:0 0 6px;font-size:17px;color:var(--navy)}
+fieldset > p{margin:0 0 12px;max-width:70ch}
+fieldset label{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  padding:6px 4px;
+  cursor:pointer;
+}
+fieldset input[type="radio"]{margin-top:4px;flex-shrink:0}
+.match-row{
+  display:grid;
+  grid-template-columns:1fr minmax(190px,240px);
+  gap:10px;
+  align-items:center;
+  padding:8px 0;
+  border-bottom:1px solid #dce6f4;
+}
+.match-row:last-of-type{border-bottom:0;margin-bottom:8px}
+select{
+  width:100%;
+  padding:8px 10px;
+  border-radius:8px;
+  border:1px solid #aebfd6;
+  background:#fff;
+  color:var(--ink);
+}
+.check-bar{
+  margin-top:10px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+output{
+  display:block;
+  margin-top:10px;
+  padding:0;
+  border-radius:10px;
+  font-size:15px;
+  font-weight:600;
+}
+output.ok{
+  padding:10px 14px;
+  background:var(--ok-bg);
+  border:1px solid var(--ok-border);
+  color:var(--ok-ink);
+}
+output.warn{
+  padding:10px 14px;
+  background:var(--warn-bg);
+  border:1px solid var(--warn-border);
+  color:var(--warn-ink);
+}
+
+.eval-cta{
+  margin-top:24px;
+  padding:18px 20px;
+  background:#eef4fc;
+  border-left:5px solid var(--navy);
+  border-radius:0 12px 12px 0;
+}
+.eval-cta p{margin:6px 0 14px}
+.btn-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:16px;
+}
+.secondary{
+  background:#fff;
+  color:var(--navy);
+  border:1.5px solid #b6c6dc;
+}
+
+/* Glosario colapsable */
+details.glossary{
+  margin:20px 0 6px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:12px 18px;
+}
+details.glossary summary{
+  cursor:pointer;
+  font-weight:700;
+  color:var(--navy);
+}
+.glossary-list{
+  margin:12px 0 4px;
+  padding:0;
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:10px;
+}
+.glossary-list li{
+  background:#f7f9fc;
+  padding:10px 12px;
+  border-radius:10px;
+  font-size:14.5px;
+}
+
+/* Vista de Evaluación (expediente cerrado) */
+#examen{
+  max-width:1040px;
+  margin:18px auto;
+  padding:clamp(18px,3.5vw,32px);
+  background:#fff;
+  border-radius:18px;
+  border:1px solid var(--border);
+  box-shadow:0 6px 22px rgba(20,39,61,.08);
+}
+#examen small{color:#b13a44}
+.form-frame-wrap{
+  margin-top:18px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  background:#f8fafd;
+}
+.form-frame-wrap iframe{
+  display:block;
+  width:100%;
+  height:760px;
+  border:0;
+}
+.teacher-notice{
+  margin-top:16px;
+  padding:18px 20px;
+  background:#fff7e3;
+  border:1px solid #e3b353;
+  border-radius:12px;
+  color:#5c3a08;
+}
+.teacher-notice code{
+  background:#fff;
+  padding:2px 6px;
+  border-radius:6px;
+  font-size:14px;
+}
+
+@media(max-width:720px){
+  .hero{grid-template-columns:1fr}
+  .photo{width:min(92%,340px);transform:rotate(0deg)}
+  .clues{grid-template-columns:1fr}
+  .match-row{grid-template-columns:1fr}
+  .mast small{margin-left:0;width:100%}
+  .form-frame-wrap iframe{height:640px}
+}
+</style>
+</head>
+<body>
+<main id="app-main">
+  <div class="mast">
+    <span class="seal" aria-hidden="true">✦</span>
+    <span class="mast-title">Detectives de lectura</span>
+    <small id="grade-badge"></small>
+  </div>
+
+  <header class="hero">
+    <div>
+      <small id="case-kicker"></small>
+      <h1 id="case-title"></h1>
+      <p id="case-teaser"></p>
+      <div class="hero-actions">
+        <button id="open" class="gold" type="button">Abrir el expediente →</button>
+        <button id="jump-practice" class="ghost-light" type="button">Ir al tablero de práctica</button>
+      </div>
+    </div>
+    <figure class="photo">
+      <div class="scene" role="img" aria-label="Salón de actos: mesa del fondo con una caja metálica abierta sobre un paño azul, dos gotas de pintura verde y medio botón negro en el suelo bajo un cartel verde de 6.º Grado.">
+        <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Pared y piso del salón de actos -->
+          <rect width="400" height="150" fill="#d9ece8"/>
+          <rect y="150" width="400" height="100" fill="#c7bfb0"/>
+          <rect y="146" width="400" height="6" fill="#7c9697"/>
+          <!-- Paneles sutiles de pared -->
+          <g stroke="#b7d2cd" stroke-width="2">
+            <line x1="80" y1="0" x2="80" y2="146"/>
+            <line x1="160" y1="0" x2="160" y2="146"/>
+            <line x1="240" y1="0" x2="240" y2="146"/>
+            <line x1="320" y1="0" x2="320" y2="146"/>
+          </g>
+          <!-- Cartel verde colgado arriba -->
+          <line x1="145" y1="12" x2="145" y2="34" stroke="#6c5947" stroke-width="2"/>
+          <line x1="255" y1="12" x2="255" y2="34" stroke="#6c5947" stroke-width="2"/>
+          <g transform="rotate(-1.5 200 54)">
+            <rect x="115" y="30" width="170" height="46" rx="6" fill="#fff7dc" stroke="#c8b37b" stroke-width="2.5"/>
+            <text x="200" y="60" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="22" fill="#218a52">6.º Grado</text>
+          </g>
+          <!-- Mesa del fondo -->
+          <rect x="78" y="138" width="244" height="14" rx="2" fill="#8f5734"/>
+          <rect x="78" y="134" width="244" height="6" fill="#c98952"/>
+          <rect x="96" y="152" width="12" height="68" fill="#6b4128"/>
+          <rect x="292" y="152" width="12" height="68" fill="#6b4128"/>
+          <!-- Caja metálica abierta y paño azul -->
+          <rect x="148" y="96" width="104" height="38" rx="4" fill="#60768f" stroke="#3c4f66" stroke-width="3"/>
+          <polygon points="148,96 160,78 242,78 252,96" fill="#8aa1ba" stroke="#3c4f66" stroke-width="2.5"/>
+          <path d="M158 128 Q178 112 200 120 Q224 128 242 115 L242 132 L158 132 Z" fill="#2b64ad"/>
+          <!-- Brillo / huella húmeda en el paño -->
+          <ellipse cx="212" cy="124" rx="14" ry="5" fill="#7dc9d4" opacity=".75"/>
+          <!-- Etiqueta de la cápsula -->
+          <rect x="166" y="106" width="68" height="15" rx="3" fill="#fff2c2"/>
+          <text x="200" y="117" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="10" fill="#3b3328">Cápsula</text>
+          <!-- Brillo húmedo del piso recién trapeado -->
+          <ellipse cx="140" cy="212" rx="48" ry="11" fill="#86b7be" opacity=".32"/>
+          <!-- Dos gotas frescas de pintura verde junto a la pata derecha -->
+          <circle cx="272" cy="210" r="6" fill="#229954"/>
+          <circle cx="285" cy="218" r="4" fill="#229954"/>
+          <!-- Medio botón plástico negro -->
+          <path d="M312 214 A10 10 0 0 1 332 214 Z" fill="#202731"/>
+          <circle cx="319" cy="210" r="1.4" fill="#c7bfb0"/>
+          <circle cx="325" cy="210" r="1.4" fill="#c7bfb0"/>
+        </svg>
+      </div>
+      <figcaption id="photo-caption"></figcaption>
+    </figure>
+  </header>
+
+  <div class="status">
+    <strong>Mi investigación</strong>
+    <progress id="progress-bar" value="0" max="3" aria-label="Capítulos leídos"></progress>
+    <span id="count" class="status-meta" aria-live="polite">0 de 3 capítulos leídos</span>
+  </div>
+
+  <h2 class="boardtitle">Mi tablero de pistas</h2>
+  <div class="clues" id="clues-grid"></div>
+
+  <nav id="case-nav" hidden aria-label="Partes del caso"></nav>
+
+  <div id="panels-root"></div>
+
+  <details class="glossary">
+    <summary>Diccionario del caso</summary>
+    <ul class="glossary-list" id="glossary-list"></ul>
+  </details>
+</main>
+
+<section id="examen" hidden>
+  <small id="exam-badge"></small>
+  <h2 tabindex="-1">Resuelve el caso</h2>
+  <p id="exam-intro"></p>
+  <div id="exam-form-area"></div>
+</section>
+
+<script>
+/* ============================================================================
+   PLANTILLA EDITABLE · DETECTIVES DE LECTURA
+   Para crear un caso nuevo en otro grado, solo modifica este bloque CASO.
+   ============================================================================ */
+const CASO = {
+  id: 'detectives-6a-capsula-tiempo-v1',
+  grado: 'ESPAÑOL · 6.º A',
+  expediente: 'EXPEDIENTE DEL SALÓN DE ACTOS',
+  titulo: 'El caso de la cápsula del tiempo',
+  intro: 'A las 9:45 a. m. la brújula de bronce estaba dentro de la caja metálica. Al volver del recreo había desaparecido, dejando pintura verde, olor a menta y medio botón negro.',
+  pieFoto: 'Salón de actos · Mesa de la cápsula del tiempo',
+
+  // PEGA AQUÍ EL ENLACE DE TU GOOGLE FORM (puede terminar en /viewform o traer parámetros)
+  formUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSdM9vP_EzZSCOIXGBJsJAvb5bx1msLk4wpaWvEjH5VqjLFm0A/viewform?usp=header',
+
+  pistas: [
+    {
+      color: '#2d8da8',
+      icono: '🧪',
+      titulo: 'Pintura, menta y medio botón',
+      pregunta: '¿Qué pistas físicas observó Camila y qué suposición hizo Tomás sin pruebas?'
+    },
+    {
+      color: '#8854b8',
+      icono: '⏱',
+      titulo: 'El horario de las 10:05 a 10:10',
+      pregunta: '¿Cómo pueden decir la verdad tanto Mateo como don Rigoberto?'
+    },
+    {
+      color: '#d97b29',
+      icono: '🧭',
+      titulo: 'El cartel y la caja de marcadores',
+      pregunta: '¿Cómo se unieron el accidente de Lucía y el encargo de Mateo para explicar el misterio?'
+    }
+  ],
+
+  capitulos: [
+    {
+      navTitulo: 'La desaparición',
+      color: '#2d8da8',
+      titulo: 'Un paño húmedo y una caja bajo el brazo',
+      parrafos: [
+        'El viernes por la mañana, los estudiantes de sexto grado preparaban su cápsula del tiempo en el salón de actos. A las 9:45 a. m., antes de salir al recreo, Camila colocó el objeto más valioso de la colección sobre un paño azul, dentro de una caja metálica abierta: una brújula antigua de bronce que su abuelo le había prestado para exhibirla antes de sellar la cápsula.',
+        'Al regresar del recreo, a las 10:15 a. m., Camila encontró la caja metálica en la misma mesa del fondo, pero la brújula había desaparecido. Al acercarse, notó que el paño azul tenía una arruga húmeda con un ligero olor a menta. En el suelo, junto a la pata derecha de la mesa, había dos gotas frescas de pintura verde y la mitad de un botón plástico negro.',
+        'En ese momento, Tomás señaló hacia la puerta. Un minuto antes, había visto salir a Mateo a toda prisa con una caja pequeña de cartón bajo el brazo.',
+        '—¡Fue Mateo! —dijo Tomás—. Salió casi corriendo y llevaba una caja cerrada.',
+        'Camila miró de nuevo el botón roto en el suelo y luego el paño húmedo.',
+        '—Que llevara una caja no explica la pintura verde ni el olor a menta —respondió—. Antes de acusarlo, averigüemos qué pasó aquí durante el recreo.'
+      ],
+      pausaTitulo: 'Pausa de detective · Generar ideas e inferir',
+      preguntas: [
+        '¿Qué pistas concretas observó Camila y qué está suponiendo Tomás sin pruebas?',
+        'Formula tu primera hipótesis: ¿cómo pudieron llegar juntas la pintura verde, el botón roto y el olor a menta?'
+      ],
+      etiquetaNota: 'Mi hipótesis del Capítulo 1 (se guardará para revisarla al final):',
+      placeholderNota: 'Ejemplo: Creo que alguien con pintura verde...'
+    },
+    {
+      navTitulo: 'Dos versiones',
+      color: '#8854b8',
+      titulo: 'Dos versiones que no encajan',
+      parrafos: [
+        'En el patio, Camila y Tomás alcanzaron a Mateo junto a las gradas. La caja de cartón que cargaba estaba llena de marcadores gruesos del equipo de arte. Cuando le preguntaron por la brújula, Mateo frunció el ceño.',
+        '—Entré al salón de actos a las 10:10 a. m. a buscar estos marcadores, que estaban en una silla cerca de la entrada —explicó—. No me acerqué a la mesa del fondo porque el piso estaba recién trapeado y olía fuerte a limpiador de menta. Además, miren mi suéter: todos mis botones son blancos y están completos.',
+        'Camila anotó lo que dijo Mateo y luego fue a buscar a don Rigoberto, el conserje, que guardaba su carrito de limpieza en el pasillo.',
+        '—Yo trapeé el salón de actos a las 10:05 a. m. con desinfectante de menta —contó don Rigoberto—. A esa hora no había nadie adentro. Dejé el carrito un momento en la puerta mientras fui a vaciar el balde, y cuando volví, ya estaba sonando el timbre.',
+        'Tomás tachó el nombre de Mateo en su libreta.',
+        '—Listo, Mateo no tuvo nada que ver —concluyó—. Pero si don Rigoberto dice que nadie entró, ¿por qué Mateo vio el piso mojado? Y lo más raro: ¿cómo llegó el olor a menta dentro de la caja metálica?'
+      ],
+      pausaTitulo: 'Pausa de detective · Contrastar testimonios',
+      preguntas: [
+        'Compara lo que dijeron Mateo y don Rigoberto: ¿qué detalle de la hora explica la aparente contradicción sin que ninguno mienta?',
+        '¿Crees que Tomás hizo bien en tachar por completo a Mateo de su libreta?'
+      ],
+      etiquetaNota: 'Mi contraste del Capítulo 2:',
+      placeholderNota: 'Escribe qué cambió en tu sospecha después de escuchar a Mateo y a don Rigoberto...'
+    },
+    {
+      navTitulo: 'El rastro',
+      color: '#d97b29',
+      titulo: 'El rastro detrás del cartel',
+      parrafos: [
+        'Al volver al salón de actos, Camila levantó la vista. Justo encima de la mesa de la cápsula colgaba un cartel recién terminado que decía «6.º Grado» con letras verdes brillantes.',
+        'En el rincón de materiales encontraron a Lucía, del comité de decoración, guardando unos pinceles manchados de verde. Llevaba puesto un delantal negro de tela gruesa al que le faltaba uno de los botones. Al ver el medio botón negro que traía Camila, Lucía abrió mucho los ojos.',
+        '—¡Estaba buscando ese botón! —exclamó—. A las 10:00 a. m. me subí a retocar el cartel con pintura verde. Al bajar, mi delantal se enganchó en el borde de la caja metálica y se partió el botón. Lo peor es que cayó una gotita de pintura sobre el paño azul.',
+        '—¿Y el olor a menta? —preguntó Tomás.',
+        '—Fui al carrito de don Rigoberto, que estaba en la puerta, y tomé un pañito húmedo para limpiar el paño azul —explicó Lucía—. Para que la brújula no se mojara ni se manchara, la saqué un segundo y la metí en el primer lugar seco y seguro que vi cerca de la entrada: la caja de cartón con los marcadores. Pensé volver en cuanto secara el paño, pero la profesora me llamó al patio y se me olvidó.',
+        'Tomás y Camila se miraron y salieron corriendo hacia las gradas. Al abrir la caja de marcadores que cargaba Mateo, allí estaba la brújula de bronce, envuelta entre dos estuches de colores, intacta.',
+        'De regreso en el salón, Tomás escribió en la pizarra las dos piezas que habían resuelto el caso: el accidente de Lucía y el encargo de Mateo.',
+        '—Al principio pensé que Mateo la había tomado a propósito, y luego creí que no tenía ninguna relación —admitió Tomás—. Sin las dos partes juntas, nunca la habríamos encontrado.'
+      ],
+      pausaTitulo: 'Pausa de detective · Metacognición',
+      preguntas: [
+        'Relee tus notas anteriores: ¿en qué momento cambiaste tu primera hipótesis y qué evidencia concreta te hizo corregirla?'
+      ],
+      etiquetaNota: 'Mi reflexión final (metacognición):',
+      placeholderNota: 'Al inicio pensé que..., pero al comprobar la pista de... entendí que...'
+    }
+  ],
+
+  practica: [
+    {
+      tipo: 'radio',
+      titulo: '1. Inferencia de tiempo y versiones',
+      enunciado: 'Don Rigoberto dijo que no había nadie cuando trapeó a las 10:05 a. m., pero Mateo aseguró haber entrado a las 10:10 a. m. ¿Cuál es la mejor explicación?',
+      opciones: [
+        'Mateo se equivocó de salón y entró a otro pasillo.',
+        'Mateo entró justo en los minutos en que don Rigoberto fue a vaciar el balde.',
+        'Don Rigoberto trapeó el salón después de que terminó el recreo.'
+      ],
+      correcta: 1,
+      ok: '¡Exacto! El relato indica que don Rigoberto dejó el carrito en la puerta para vaciar el balde; en ese lapso entró Mateo a las 10:10 a. m.',
+      pista: 'Revisa en el Capítulo 2 qué hizo don Rigoberto justo después de terminar de trapear a las 10:05 a. m.'
+    },
+    {
+      tipo: 'radio',
+      titulo: '2. Contraste de evidencia física',
+      enunciado: '¿Qué prueba física ayudó a descartar que Mateo fuera quien dejó las marcas junto a la mesa del fondo?',
+      opciones: [
+        'Que llevaba una caja de cartón vacía.',
+        'Que todos los botones de su suéter eran blancos y estaban completos.',
+        'Que el cartel de 6.º Grado todavía no estaba colgado.'
+      ],
+      correcta: 1,
+      ok: '¡Correcto! Junto a la mesa había medio botón negro, mientras que el suéter de Mateo tenía todos sus botones blancos completos.',
+      pista: 'Compara el objeto partido que encontró Camila en el Capítulo 1 con la ropa que mostró Mateo en el Capítulo 2.'
+    },
+    {
+      tipo: 'clasificar',
+      titulo: '3. Distingue hecho, inferencia y suposición',
+      enunciado: 'Clasifica cada enunciado según el nivel de evidencia que había antes de hablar con Lucía:',
+      categorias: [
+        { valor: 'hecho', texto: 'Hecho comprobado' },
+        { valor: 'inferencia', texto: 'Inferencia válida' },
+        { valor: 'suposicion', texto: 'Suposición sin prueba' }
+      ],
+      items: [
+        { texto: '«El paño azul dentro de la caja metálica tenía olor a menta».', correcta: 'hecho' },
+        { texto: '«Alguien tocó el paño azul con un limpiador parecido al del carrito de limpieza».', correcta: 'inferencia' },
+        { texto: '«Mateo tomó la brújula a propósito y salió corriendo».', correcta: 'suposicion' }
+      ],
+      ok: '¡Excelente clasificación! Separaste lo que se observó directamente, lo que se deduce con lógica y lo que solo era una sospecha sin respaldo.',
+      pista: 'Recuerda: un hecho se percibe directamente; una inferencia conecta dos pistas con lógica; una suposición salta a una conclusión sin evidencia.'
+    },
+    {
+      tipo: 'radio',
+      titulo: '4. Metacognición sobre el proceso de investigación',
+      enunciado: '¿Qué error de razonamiento cometió Tomás al tachar por completo a Mateo de su libreta en el Capítulo 2?',
+      opciones: [
+        'Confundió «no ser culpable» con «no tener relación con el paradero del objeto».',
+        'Olvidó preguntarle a Mateo a qué hora había empezado el recreo.',
+        'No revisó si la caja metálica tenía candado.'
+      ],
+      correcta: 0,
+      ok: '¡Muy bien! Mateo era inocente, pero sí transportaba sin saberlo la caja de marcadores donde Lucía había guardado la brújula.',
+      pista: 'Piensa en lo que reconoció Tomás al final del Capítulo 3 sobre las dos piezas necesarias para resolver el caso.'
+    }
+  ],
+
+  glosario: [
+    { termino: 'Cápsula del tiempo', definicion: 'Recipiente cerrado donde se guardan objetos y mensajes para abrirlos años después.' },
+    { termino: 'Brújula', definicion: 'Instrumento con una aguja imantada que señala el norte para orientarse.' },
+    { termino: 'Inferencia', definicion: 'Conclusión lógica que se construye al unir pistas del texto con lo que ya sabemos.' },
+    { termino: 'Hipótesis', definicion: 'Explicación provisional que se formula al inicio y se comprueba o corrige con nuevas pruebas.' },
+    { termino: 'Metacognición', definicion: 'Reflexionar sobre cómo pensamos, por qué elegimos una idea y qué nos hizo cambiarla.' }
+  ]
+};
+
+/* ============================================================================
+   MOTOR DE LA APLICACIÓN (no hace falta editar para nuevos casos)
+   ============================================================================ */
+(function(){
+  const STORAGE_KEY = 'detectives-' + CASO.id;
+  const state = {
+    completed: 0,
+    activePanel: null,
+    enEvaluacion: false,
+    notes: ['', '', '']
+  };
+
+  function loadState(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return;
+      const saved = JSON.parse(raw);
+      if(typeof saved.completed === 'number') state.completed = Math.max(0, Math.min(3, saved.completed));
+      if(typeof saved.activePanel === 'number') state.activePanel = Math.max(0, Math.min(4, saved.activePanel));
+      if(typeof saved.enEvaluacion === 'boolean') state.enEvaluacion = saved.enEvaluacion;
+      if(Array.isArray(saved.notes)) state.notes = [saved.notes[0]||'', saved.notes[1]||'', saved.notes[2]||''];
+    }catch{}
+  }
+
+  function saveState(){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        completed: state.completed,
+        activePanel: state.activePanel,
+        enEvaluacion: state.enEvaluacion,
+        notes: state.notes
+      }));
+    }catch{}
+  }
+
+  function escapeHtml(str){
+    return String(str)
+      .replace(/&/g,'&amp;')
+      .replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;');
+  }
+
+  function buildFormUrls(rawUrl){
+    const clean = (rawUrl || '').trim();
+    if(!clean || !/^https:\/\/docs\.google\.com\/forms\//i.test(clean)) return null;
+    const base = clean.split('?')[0];
+    return {
+      openUrl: clean,
+      embedUrl: base + '?embedded=true'
+    };
+  }
+
+  // Pintar cabecera y textos base
+  document.title = CASO.titulo + ' · Detectives de lectura';
+  document.getElementById('grade-badge').textContent = CASO.grado;
+  document.getElementById('case-kicker').textContent = CASO.expediente;
+  document.getElementById('case-title').textContent = CASO.titulo;
+  document.getElementById('case-teaser').textContent = CASO.intro;
+  document.getElementById('photo-caption').textContent = CASO.pieFoto;
+  document.getElementById('exam-badge').textContent = 'EVALUACIÓN · ' + CASO.grado;
+
+  // Pintar tarjetas del tablero de pistas
+  const cluesGrid = document.getElementById('clues-grid');
+  cluesGrid.innerHTML = CASO.pistas.map((p, i) => `
+    <div class="clue" data-clue="${i}" style="--accent:${p.color}">
+      <span class="token" aria-hidden="true">◇</span>
+      <small>Capítulo ${i + 1}</small>
+      <strong>Pista por descubrir</strong>
+      <p>Se revela al terminar este capítulo.</p>
+    </div>
+  `).join('');
+
+  // Pintar navegación
+  const nav = document.getElementById('case-nav');
+  nav.innerHTML = CASO.capitulos.map((c, i) => `
+    <button type="button" data-go="${i}" aria-controls="p${i}" aria-pressed="false" style="--color:${c.color}">
+      <span>Capítulo ${i + 1}</span>${escapeHtml(c.navTitulo)}
+    </button>
+  `).join('') + `
+    <button type="button" data-go="3" aria-controls="p3" aria-pressed="false" style="--color:#1b7f79">
+      <span>Práctica</span>Tablero de pistas
+    </button>
+    <button type="button" hidden data-go="4" aria-controls="p4" aria-pressed="false" style="--color:#c94a53">
+      <span>Evaluación</span>Resolver el caso
+    </button>
+  `;
+
+  // Pintar paneles de capítulos + práctica + antesala de evaluación
+  const panelsRoot = document.getElementById('panels-root');
+  let panelsHtml = '';
+
+  CASO.capitulos.forEach((cap, idx) => {
+    const isLast = idx === CASO.capitulos.length - 1;
+    const recapBlock = isLast ? `
+      <div class="recap-notes" id="recap-notes">
+        <strong>Tus notas de capítulos anteriores:</strong>
+        <p id="recap-n0"></p>
+        <p id="recap-n1"></p>
+      </div>
+    ` : '';
+
+    panelsHtml += `
+      <section class="panel" hidden id="p${idx}">
+        <small>LECTURA · CAPÍTULO ${idx + 1} DE ${CASO.capitulos.length}</small>
+        <h2 tabindex="-1">${escapeHtml(cap.titulo)}</h2>
+        <div class="story">
+          ${cap.parrafos.map(p => `<p>${escapeHtml(p)}</p>`).join('')}
+        </div>
+        <aside class="pause-box">
+          <h3>${escapeHtml(cap.pausaTitulo)}</h3>
+          <ul>${cap.preguntas.map(q => `<li>${escapeHtml(q)}</li>`).join('')}</ul>
+          ${recapBlock}
+          <div class="notebook">
+            <label for="note-${idx}">${escapeHtml(cap.etiquetaNota)}</label>
+            <textarea id="note-${idx}" data-note="${idx}" placeholder="${escapeHtml(cap.placeholderNota)}"></textarea>
+            <div class="note-saved" id="note-status-${idx}" aria-live="polite"></div>
+          </div>
+        </aside>
+        <div class="btn-row">
+          ${idx > 0 ? `<button type="button" class="secondary" data-go="${idx - 1}">← Capítulo anterior</button>` : ''}
+          ${isLast
+            ? `<button type="button" data-finish="3">Terminé la lectura · Guardar última pista →</button>`
+            : `<button type="button" data-next="${idx + 1}">Guardar pista y continuar →</button>`
+          }
+        </div>
+      </section>
+    `;
+  });
+
+  // Panel de práctica (#p3)
+  const practicaHtml = CASO.practica.map((q, qi) => {
+    if(q.tipo === 'clasificar'){
+      const opts = '<option value="">Elige una categoría</option>' +
+        q.categorias.map(c => `<option value="${escapeHtml(c.valor)}">${escapeHtml(c.texto)}</option>`).join('');
+      const rows = q.items.map((it, ii) => `
+        <div class="match-row">
+          <span>${escapeHtml(it.texto)}</span>
+          <select aria-label="Clasificación para frase ${ii + 1}" data-item="${ii}">${opts}</select>
+        </div>
+      `).join('');
+      return `
+        <fieldset data-q="${qi}">
+          <h3>${escapeHtml(q.titulo)}</h3>
+          <p>${escapeHtml(q.enunciado)}</p>
+          ${rows}
+          <div class="check-bar">
+            <button type="button" data-check="${qi}">Comprobar clasificación</button>
+          </div>
+          <output aria-live="polite"></output>
+        </fieldset>
+      `;
+    }
+    const radios = q.opciones.map((op, oi) => `
+      <label><input type="radio" name="q${qi}" value="${oi}"> <span>${escapeHtml(op)}</span></label>
+    `).join('');
+    return `
+      <fieldset data-q="${qi}">
+        <h3>${escapeHtml(q.titulo)}</h3>
+        <p>${escapeHtml(q.enunciado)}</p>
+        ${radios}
+        <div class="check-bar">
+          <button type="button" data-check="${qi}">Comprobar respuesta</button>
+        </div>
+        <output aria-live="polite"></output>
+      </fieldset>
+    `;
+  }).join('');
+
+  panelsHtml += `
+    <section class="panel" hidden id="p3">
+      <small>PRÁCTICA FORMATIVA SIN NOTA</small>
+      <h2 tabindex="-1">Tablero de práctica</h2>
+      <p>Pon a prueba tus inferencias y revisa tus pistas antes de abrir la evaluación final.</p>
+      ${practicaHtml}
+      <aside class="eval-cta">
+        <strong>Estado de tu investigación</strong>
+        <p id="estado-entrega" aria-live="polite"></p>
+        <div class="btn-row">
+          <button type="button" id="retomar">Continuar la lectura →</button>
+          <button type="button" hidden id="form-practica" class="gold" data-go="4">Ir a la evaluación →</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel" hidden id="p4">
+      <small>PASO FINAL</small>
+      <h2 tabindex="-1">¿Listo para resolver el caso?</h2>
+      <p>Ya reuniste las tres pistas y completaste la lectura. Puedes repasar los capítulos o ensayar en el tablero de práctica una última vez. Al pulsar <strong>«Empezar la evaluación»</strong>, se cerrará el expediente para responder el formulario.</p>
+      <div class="btn-row">
+        <button type="button" class="secondary" data-go="0">Repasar la lectura</button>
+        <button type="button" class="secondary" data-go="3">Ir a la práctica</button>
+        <button type="button" class="gold" id="empezar">Empezar la evaluación →</button>
+      </div>
+    </section>
+  `;
+  panelsRoot.innerHTML = panelsHtml;
+
+  // Glosario
+  document.getElementById('glossary-list').innerHTML = CASO.glosario.map(g =>
+    `<li><strong>${escapeHtml(g.termino)}:</strong> ${escapeHtml(g.definicion)}</li>`
+  ).join('');
+
+  // Referencias DOM
+  const panels = document.querySelectorAll('.panel');
+  const clueCards = document.querySelectorAll('.clue');
+  const progressBar = document.getElementById('progress-bar');
+  const countEl = document.getElementById('count');
+  const retomarBtn = document.getElementById('retomar');
+  const formPracticaBtn = document.getElementById('form-practica');
+  const estadoEntrega = document.getElementById('estado-entrega');
+  const openBtn = document.getElementById('open');
+
+  function syncRecapNotes(){
+    const r0 = document.getElementById('recap-n0');
+    const r1 = document.getElementById('recap-n1');
+    if(!r0 || !r1) return;
+    r0.innerHTML = '<strong>Capítulo 1:</strong> ' + (state.notes[0].trim() ? escapeHtml(state.notes[0].trim()) : '<em>Sin nota registrada todavía.</em>');
+    r1.innerHTML = '<strong>Capítulo 2:</strong> ' + (state.notes[1].trim() ? escapeHtml(state.notes[1].trim()) : '<em>Sin nota registrada todavía.</em>');
+  }
+
+  function updateUI(){
+    const pendiente = state.completed < 3;
+    progressBar.value = state.completed;
+    countEl.textContent = state.completed + ' de 3 capítulos leídos';
+
+    retomarBtn.hidden = !pendiente;
+    formPracticaBtn.hidden = pendiente;
+    estadoEntrega.textContent = pendiente
+      ? 'Has completado ' + state.completed + ' de 3 capítulos. Continúa con el capítulo ' + (state.completed + 1) + ' para desbloquear la evaluación.'
+      : 'Has completado los tres capítulos y reunido todas las pistas. Ya puedes abrir la evaluación final.';
+
+    clueCards.forEach((card, i) => {
+      if(i < state.completed){
+        const p = CASO.pistas[i];
+        card.classList.add('unlocked');
+        card.querySelector('.token').textContent = p.icono;
+        card.querySelector('strong').textContent = p.titulo;
+        card.querySelector('p').textContent = p.pregunta;
+      }
+    });
+
+    nav.querySelectorAll('button').forEach((btn, i) => {
+      btn.disabled = i < 3 && i > state.completed;
+    });
+    document.querySelectorAll('[data-go="4"]').forEach(btn => {
+      btn.hidden = pendiente;
+    });
+
+    // Sincronizar libreta
+    document.querySelectorAll('[data-note]').forEach(ta => {
+      const idx = Number(ta.dataset.note);
+      if(ta.value !== state.notes[idx]) ta.value = state.notes[idx];
+    });
+    syncRecapNotes();
+  }
+
+  function showPanel(n, opts){
+    if((n < 3 && n > state.completed) || (n === 4 && state.completed < 3)) return;
+    if(state.enEvaluacion) return;
+    state.activePanel = n;
+    saveState();
+    nav.hidden = false;
+    openBtn.textContent = 'Volver al expediente →';
+    panels.forEach((p, i) => p.hidden = i !== n);
+    nav.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
+    syncRecapNotes();
+    if(!opts || !opts.skipScroll){
+      const heading = panels[n].querySelector('h2');
+      if(heading){
+        heading.focus();
+        panels[n].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+  }
+
+  function abrirEvaluacion(){
+    state.enEvaluacion = true;
+    saveState();
+    document.getElementById('app-main').hidden = true;
+    const examen = document.getElementById('examen');
+    examen.hidden = false;
+
+    const urls = buildFormUrls(CASO.formUrl);
+    const intro = document.getElementById('exam-intro');
+    const area = document.getElementById('exam-form-area');
+
+    if(urls){
+      intro.innerHTML = 'Completa el formulario con tu cuenta del colegio y pulsa <strong>Enviar</strong> al terminar. Si el formulario no carga aquí o te pide iniciar sesión, ábrelo en una pestaña nueva.';
+      area.innerHTML = `
+        <a class="entrega" href="${escapeHtml(urls.openUrl)}" target="_blank" rel="noopener">Abrir el formulario en otra pestaña ↗</a>
+        <div class="form-frame-wrap">
+          <iframe title="Evaluación de lectura de sexto grado A" src="${escapeHtml(urls.embedUrl)}"></iframe>
+        </div>
+      `;
+    }else{
+      intro.textContent = 'El expediente se ha cerrado correctamente para el estudiante.';
+      area.innerHTML = `
+        <div class="teacher-notice">
+          <strong>Vista previa docente: falta enlazar el Google Form.</strong>
+          <p>Para activar la evaluación, abre el código HTML y pega el enlace de tu formulario dentro de <code>formUrl: '...'</code> al inicio del bloque <code>CASO</code>.</p>
+          <button type="button" id="salir-preview" class="secondary">← Volver al expediente (solo vista previa)</button>
+        </div>
+      `;
+      document.getElementById('salir-preview').addEventListener('click', () => {
+        state.enEvaluacion = false;
+        saveState();
+        examen.hidden = true;
+        document.getElementById('app-main').hidden = false;
+        showPanel(4);
+      });
+    }
+    examen.querySelector('h2').focus();
+  }
+
+  function finishChapter(nextCap){
+    if(nextCap > state.completed + 1) return;
+    state.completed = Math.max(state.completed, nextCap);
+    saveState();
+    updateUI();
+    showPanel(nextCap === 3 ? 3 : nextCap);
+  }
+
+  // Listeners
+  openBtn.addEventListener('click', () => showPanel(Math.min(state.completed, 2)));
+  document.getElementById('jump-practice').addEventListener('click', () => showPanel(3));
+  retomarBtn.addEventListener('click', () => showPanel(Math.min(state.completed, 2)));
+
+  document.querySelectorAll('[data-go]').forEach(btn => {
+    btn.addEventListener('click', () => showPanel(Number(btn.dataset.go)));
+  });
+  document.querySelectorAll('[data-next]').forEach(btn => {
+    btn.addEventListener('click', () => finishChapter(Number(btn.dataset.next)));
+  });
+  document.querySelector('[data-finish]').addEventListener('click', () => finishChapter(3));
+
+  document.getElementById('empezar').addEventListener('click', () => {
+    if(state.completed !== 3) return;
+    abrirEvaluacion();
+  });
+
+  // Guardado automático de la libreta
+  document.querySelectorAll('[data-note]').forEach(ta => {
+    ta.addEventListener('input', () => {
+      const idx = Number(ta.dataset.note);
+      state.notes[idx] = ta.value;
+      saveState();
+      syncRecapNotes();
+      const status = document.getElementById('note-status-' + idx);
+      if(status) status.textContent = ta.value.trim() ? 'Nota guardada automáticamente en tu perfil.' : '';
+    });
+  });
+
+  // Verificación de práctica formativa
+  document.querySelectorAll('[data-check]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const qi = Number(btn.dataset.check);
+      const q = CASO.practica[qi];
+      const field = btn.closest('fieldset');
+      const out = field.querySelector('output');
+
+      if(q.tipo === 'clasificar'){
+        const selects = Array.from(field.querySelectorAll('select'));
+        if(!selects.every(s => s.value)){
+          out.className = 'warn';
+          out.textContent = 'Elige una categoría para cada frase antes de comprobar.';
+          return;
+        }
+        const wrong = [];
+        selects.forEach((s, idx) => {
+          if(s.value !== q.items[idx].correcta) wrong.push(idx + 1);
+        });
+        if(wrong.length === 0){
+          out.className = 'ok';
+          out.textContent = q.ok;
+        }else{
+          out.className = 'warn';
+          out.textContent = 'Revisa la frase ' + wrong.join(' y ') + '. ' + q.pista;
+        }
+        return;
+      }
+
+      const checked = field.querySelector('input[type="radio"]:checked');
+      if(!checked){
+        out.className = 'warn';
+        out.textContent = 'Selecciona una opción antes de comprobar.';
+        return;
+      }
+      if(Number(checked.value) === q.correcta){
+        out.className = 'ok';
+        out.textContent = q.ok;
+      }else{
+        out.className = 'warn';
+        out.textContent = q.pista + ' Inténtalo de nuevo.';
+      }
+    });
+  });
+
+  // Inicializar
+  loadState();
+  updateUI();
+  if(state.enEvaluacion){
+    abrirEvaluacion();
+  }else if(typeof state.activePanel === 'number'){
+    const target = (state.activePanel < 3 && state.activePanel > state.completed) || (state.activePanel === 4 && state.completed < 3)
+      ? Math.min(state.completed, 2)
+      : state.activePanel;
+    showPanel(target, { skipScroll: true });
+  }else if(state.completed > 0){
+    showPanel(Math.min(state.completed, 2), { skipScroll: true });
+  }
+})();
+</script>
+</body>
+</html>

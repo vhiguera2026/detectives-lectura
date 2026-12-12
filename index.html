@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detectives de lectura · Portal de casos</title>
+<style>
+:root{
+  --ink:#14273d;
+  --muted:#53667e;
+  --navy:#16345a;
+  --blue:#245094;
+  --gold:#f6c445;
+  --gold-deep:#b8861e;
+  --bg:#f1f5fa;
+  --card:#ffffff;
+  --border:#d8e1ee;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:16.5px/1.55 'Segoe UI',Roboto,system-ui,-apple-system,Arial,sans-serif;
+}
+main{
+  max-width:1080px;
+  margin:0 auto;
+  padding:clamp(16px,3.2vw,34px);
+}
+.mast{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  padding-bottom:14px;
+  flex-wrap:wrap;
+}
+.seal{
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  border-radius:10px;
+  background:var(--navy);
+  color:var(--gold);
+  font-size:19px;
+}
+.mast small{
+  margin-left:auto;
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.hero{
+  border-radius:24px;
+  padding:clamp(24px,4vw,44px);
+  color:#fff;
+  background:
+    radial-gradient(ellipse at 92% 115%,#4a7cc2,transparent 60%),
+    linear-gradient(115deg,#0f294a,#1e447d 65%,#2b548f);
+  box-shadow:0 10px 26px rgba(15,41,74,.16);
+}
+.hero small{
+  display:inline-block;
+  color:#ffd978;
+  font-weight:800;
+  letter-spacing:.12em;
+  font-size:12px;
+  text-transform:uppercase;
+}
+.hero h1{
+  font:800 clamp(30px,4.4vw,48px)/1.08 Georgia,'Times New Roman',serif;
+  margin:10px 0 12px;
+  letter-spacing:-.02em;
+}
+.hero p{
+  max-width:56ch;
+  color:#eaf2ff;
+  margin:0;
+}
+
+.toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:22px 0 16px;
+}
+.filters{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.filter-btn{
+  cursor:pointer;
+  border:1.5px solid var(--border);
+  background:#fff;
+  color:var(--ink);
+  font:700 14.5px/1 inherit;
+  padding:9px 15px;
+  border-radius:999px;
+  transition:background .15s ease,color .15s ease,border-color .15s ease;
+}
+.filter-btn[aria-pressed="true"]{
+  background:var(--navy);
+  border-color:var(--navy);
+  color:#fff;
+}
+.count-label{
+  color:var(--muted);
+  font-size:14.5px;
+  font-weight:600;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  gap:16px;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-top:5px solid var(--accent,var(--blue));
+  border-radius:18px;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  box-shadow:0 4px 14px rgba(20,39,61,.05);
+}
+.card-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.badge{
+  display:inline-block;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--accent,var(--blue));
+  background:#f3f7fc;
+  padding:5px 10px;
+  border-radius:999px;
+}
+.icon{font-size:24px;line-height:1}
+.card h2{
+  font:700 21px/1.2 Georgia,serif;
+  margin:2px 0 0;
+  color:var(--navy);
+}
+.card p{
+  margin:0;
+  font-size:15px;
+  color:#41556c;
+  flex:1;
+}
+.file-chip{
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-size:12.5px;
+  color:var(--muted);
+  background:#f4f7fb;
+  padding:5px 9px;
+  border-radius:8px;
+  word-break:break-all;
+}
+.actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:6px;
+}
+.btn{
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:10px 15px;
+  border-radius:11px;
+  font:700 14.5px/1.1 inherit;
+  border:0;
+  transition:filter .12s ease,transform .12s ease;
+}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{
+  background:var(--accent,var(--blue));
+  color:#fff;
+  flex:1;
+}
+.btn-copy{
+  background:#eef3fa;
+  color:var(--navy);
+  border:1px solid #cdd9ea;
+}
+.btn:focus-visible,.filter-btn:focus-visible{
+  outline:3px solid #e07119;
+  outline-offset:3px;
+}
+
+.toast{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:var(--navy);
+  color:#fff;
+  padding:11px 16px;
+  border-radius:12px;
+  font-size:14.5px;
+  font-weight:600;
+  box-shadow:0 8px 20px rgba(15,41,74,.28);
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(8px);
+  transition:opacity .18s ease,transform .18s ease;
+}
+.toast.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+footer{
+  margin-top:28px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13.5px;
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="mast">
+    <span class="seal" aria-hidden="true">✦</span>
+    <span>Detectives de lectura</span>
+    <small>ESPAÑOL · ACADEMIA MAGEN DAVID</small>
+  </div>
+
+  <header class="hero">
+    <small>PORTAL DE CASOS INTERACTIVOS</small>
+    <h1>Detectives de lectura</h1>
+    <p>Selecciona tu grado y abre el expediente asignado en Google Classroom. Cada caso guarda tu avance automáticamente en tu Chromebook.</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="filters" role="group" aria-label="Filtrar por grado" id="filters"></div>
+    <span class="count-label" id="count-label" aria-live="polite"></span>
+  </div>
+
+  <section class="grid" id="cards-grid" aria-label="Lista de expedientes"></section>
+
+  <footer>
+    Detectives de lectura · Sube cada archivo HTML con el nombre corto indicado en cada tarjeta.
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================================
+   LISTA DE PROYECTOS (agrega aquí nuevos casos cuando los subas a GitHub)
+   ============================================================================ */
+const BASE_URL = 'https://vhiguera2026.github.io/detectives-lectura/';
+
+const PROYECTOS = [
+  {
+    gradoFiltro: '3.º',
+    etiqueta: '3.º Grado',
+    icono: '🌱',
+    color: '#2a754d',
+    titulo: 'El misterio de las semillas perdidas',
+    descripcion: 'Sofía sembró tres semillas de frijol junto a la ventana. Al volver del recreo ya no estaban.',
+    archivo: '3ro.html'
+  },
+  {
+    gradoFiltro: '4.º',
+    etiqueta: '4.º Grado',
+    icono: '📘',
+    color: '#254d95',
+    titulo: 'El misterio del libro azul',
+    descripcion: 'A las ocho había doce libros en la feria. Ahora quedan once. ¿Qué pasó mientras Mara salió?',
+    archivo: '4to.html'
+  },
+  {
+    gradoFiltro: '5.º',
+    etiqueta: '5.º A',
+    icono: '🔎',
+    color: '#5b52b8',
+    titulo: 'El misterio del libro azul',
+    descripcion: 'Expediente de la feria del libro para quinto grado A con cuaderno de detective y evaluación.',
+    archivo: '5a.html'
+  },
+  {
+    gradoFiltro: '5.º',
+    etiqueta: '5.º B',
+    icono: '🔎',
+    color: '#7c4ab8',
+    titulo: 'El misterio del libro azul',
+    descripcion: 'Expediente de la feria del libro para quinto grado B con tablero de pistas y evaluación.',
+    archivo: '5b.html'
+  },
+  {
+    gradoFiltro: '6.º',
+    etiqueta: '6.º A',
+    icono: '🧭',
+    color: '#1f5e8a',
+    titulo: 'El caso de la cápsula del tiempo',
+    descripcion: 'La brújula de bronce desapareció en el recreo dejando pintura verde, olor a menta y medio botón.',
+    archivo: '6a.html'
+  },
+  {
+    gradoFiltro: '6.º',
+    etiqueta: '6.º B',
+    icono: '🧭',
+    color: '#b85c29',
+    titulo: 'El caso de la cápsula del tiempo',
+    descripcion: 'Expediente para sexto grado B con libreta de hipótesis, contraste de versiones y evaluación.',
+    archivo: '6b.html'
+  }
+];
+
+(function(){
+  let filtroActual = 'Todos';
+  const filtrosEl = document.getElementById('filters');
+  const gridEl = document.getElementById('cards-grid');
+  const countEl = document.getElementById('count-label');
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+
+  const grados = ['Todos', ...Array.from(new Set(PROYECTOS.map(p => p.gradoFiltro)))];
+
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text)
+        .then(() => showToast('Enlace copiado para Classroom'))
+        .catch(() => fallbackCopy(text));
+    }else{
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text){
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{
+      document.execCommand('copy');
+      showToast('Enlace copiado para Classroom');
+    }catch{
+      showToast('Copia el enlace manualmente desde la tarjeta');
+    }
+    document.body.removeChild(ta);
+  }
+
+  function renderFilters(){
+    filtrosEl.innerHTML = grados.map(g => `
+      <button type="button" class="filter-btn" data-filter="${g}" aria-pressed="${g === filtroActual}">
+        ${g === 'Todos' ? 'Todos los grados' : g}
+      </button>
+    `).join('');
+    filtrosEl.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        filtroActual = btn.dataset.filter;
+        renderFilters();
+        renderCards();
+      });
+    });
+  }
+
+  function renderCards(){
+    const lista = filtroActual === 'Todos'
+      ? PROYECTOS
+      : PROYECTOS.filter(p => p.gradoFiltro === filtroActual);
+
+    countEl.textContent = lista.length + (lista.length === 1 ? ' expediente disponible' : ' expedientes disponibles');
+
+    gridEl.innerHTML = lista.map((p, i) => {
+      const fullUrl = BASE_URL + p.archivo;
+      return `
+        <article class="card" style="--accent:${p.color}">
+          <div class="card-top">
+            <span class="badge">${p.etiqueta}</span>
+            <span class="icon" aria-hidden="true">${p.icono}</span>
+          </div>
+          <h2>${p.titulo}</h2>
+          <p>${p.descripcion}</p>
+          <div class="file-chip">Archivo: ${p.archivo}</div>
+          <div class="actions">
+            <a class="btn btn-primary" href="${fullUrl}">Abrir expediente →</a>
+            <button type="button" class="btn btn-copy" data-copy-idx="${i}">Copiar enlace</button>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    gridEl.querySelectorAll('[data-copy-idx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = lista[Number(btn.dataset.copyIdx)];
+        copyText(BASE_URL + item.archivo);
+      });
+    });
+  }
+
+  renderFilters();
+  renderCards();
+})();
+</script>
+</body>
+</html>
