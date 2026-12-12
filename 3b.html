@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El misterio de las semillas perdidas · Detectives de lectura 3.º</title>
+<style>
+:root{
+  --ink:#1b3022;
+  --muted:#4f6657;
+  --forest:#1f573a;
+  --green:#2a754d;
+  --gold:#f7c548;
+  --gold-deep:#b88416;
+  --paper:#fffdf7;
+  --bg:#f2f7f3;
+  --card:#ffffff;
+  --border:#d4e2d8;
+  --ok-bg:#e7f7ed;
+  --ok-border:#2d8a5b;
+  --ok-ink:#165436;
+  --warn-bg:#fff5de;
+  --warn-border:#d98b1c;
+  --warn-ink:#7a4806;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:18px/1.65 'Segoe UI',Roboto,system-ui,-apple-system,Arial,sans-serif;
+}
+main{
+  max-width:1100px;
+  margin:0 auto;
+  padding:clamp(14px,3vw,32px);
+}
+button,select,textarea{font:inherit}
+button,.entrega{
+  cursor:pointer;
+  background:var(--green);
+  color:#fff;
+  font-weight:700;
+  border:0;
+  border-radius:14px;
+  padding:12px 20px;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transition:transform .12s ease,filter .12s ease,background .15s ease;
+}
+button:hover:not(:disabled),.entrega:hover{filter:brightness(1.06)}
+button:active:not(:disabled),.entrega:active{transform:translateY(1px)}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{
+  outline:3px solid #e07119;
+  outline-offset:3px;
+}
+[hidden]{display:none!important}
+
+/* Cabecera */
+.mast{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  padding:0 4px 14px;
+  flex-wrap:wrap;
+}
+.seal{
+  display:grid;
+  place-items:center;
+  background:var(--forest);
+  color:var(--gold);
+  border-radius:12px;
+  width:40px;
+  height:40px;
+  font-size:20px;
+  flex-shrink:0;
+}
+.mast-title{font-size:19px}
+.mast small{
+  margin-left:auto;
+  color:var(--muted);
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  font-size:12.5px;
+}
+
+/* Portada Hero */
+.hero{
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:1.1fr .95fr;
+  align-items:center;
+  gap:26px;
+  padding:clamp(22px,4vw,46px);
+  border-radius:24px;
+  color:#fff;
+  background:
+    radial-gradient(ellipse at 92% 118%,#4ea576,transparent 62%),
+    linear-gradient(115deg,#17472f,#246644 65%,#2f7c54);
+  box-shadow:0 10px 26px rgba(23,71,47,.18);
+}
+.hero small,.panel small,#examen small{
+  display:inline-block;
+  font-weight:800;
+  letter-spacing:.11em;
+  font-size:12px;
+  text-transform:uppercase;
+}
+.hero small{color:#ffe082}
+.hero h1{
+  font:800 clamp(32px,4.5vw,52px)/1.06 Georgia,'Times New Roman',serif;
+  letter-spacing:-.02em;
+  margin:10px 0 14px;
+}
+.hero p{
+  max-width:42ch;
+  color:#eefaf2;
+  margin:0 0 22px;
+}
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+}
+.gold{
+  background:var(--gold);
+  color:#202b23;
+  box-shadow:0 3px 0 var(--gold-deep);
+}
+.ghost-light{
+  background:rgba(255,255,255,.16);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.32);
+}
+
+/* Escena ilustrada SVG sin enlaces externos */
+.photo{
+  position:relative;
+  transform:rotate(1.4deg);
+  padding:10px 10px 8px;
+  background:#fff9eb;
+  color:#314338;
+  box-shadow:6px 10px 0 rgba(13,44,28,.34);
+  margin:6px auto;
+  width:min(100%,420px);
+  border-radius:6px;
+}
+.photo:before{
+  content:'';
+  z-index:2;
+  position:absolute;
+  top:-9px;
+  left:35%;
+  width:30%;
+  height:20px;
+  background:rgba(244,218,148,.92);
+  transform:rotate(-4deg);
+}
+.scene{
+  width:100%;
+  aspect-ratio:16/10;
+  border-radius:3px;
+  overflow:hidden;
+  background:#dff2f8;
+}
+.scene svg{display:block;width:100%;height:100%}
+.photo figcaption{
+  font:italic 14.5px/1.35 Georgia,serif;
+  padding:8px 4px 2px;
+  color:#3c4f43;
+}
+
+/* Barra de progreso */
+.status{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+  margin:18px 0;
+  background:var(--card);
+  padding:14px 18px;
+  border-radius:16px;
+  border:1px solid var(--border);
+}
+.status progress{
+  accent-color:var(--green);
+  flex:1;
+  min-width:120px;
+  height:14px;
+}
+.status-meta{
+  font-size:15.5px;
+  color:var(--muted);
+  font-weight:700;
+}
+
+/* Tablero de pistas */
+.boardtitle{
+  font:700 22px/1.2 Georgia,serif;
+  margin:22px 0 10px;
+}
+.clues{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin:10px 0 22px;
+}
+.clue{
+  border-radius:16px;
+  padding:16px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-top:5px solid var(--accent);
+  box-shadow:0 3px 12px rgba(27,48,34,.06);
+}
+.clue.unlocked{background:var(--paper)}
+.clue strong,.clue small{display:block}
+.clue small{
+  color:var(--muted);
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  font-size:11.5px;
+}
+.clue strong{margin-top:4px;font-size:17px}
+.clue p{margin:6px 0 0;font-size:15px;color:#334a3c;line-height:1.45}
+.token{float:right;font-size:24px;line-height:1}
+
+/* Navegación */
+nav{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:14px 0 16px;
+}
+nav button{
+  background:#fff;
+  color:var(--ink);
+  border:1.5px solid var(--border);
+  border-left:5px solid var(--color,var(--green));
+  font-size:15px;
+  padding:10px 15px;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:1px;
+  font-weight:700;
+}
+nav button span{
+  font-size:11.5px;
+  text-transform:uppercase;
+  letter-spacing:.07em;
+  color:var(--muted);
+  font-weight:800;
+}
+nav button[aria-pressed="true"]{
+  background:var(--color,var(--green));
+  border-color:var(--color,var(--green));
+  color:#fff;
+}
+nav button[aria-pressed="true"] span{color:rgba(255,255,255,.9)}
+nav button:disabled{
+  color:#829489;
+  background:#e9f0eb;
+  border-color:#d4e0d8;
+  border-left-color:#b7c9bd;
+  cursor:not-allowed;
+}
+
+/* Paneles */
+.panel{
+  border-radius:18px;
+  background:var(--card);
+  padding:clamp(20px,4vw,38px);
+  border:1px solid var(--border);
+  box-shadow:0 4px 16px rgba(27,48,34,.05);
+}
+.panel small{color:#8c5b15}
+.panel h2,#examen h2{
+  font:700 clamp(25px,3vw,34px)/1.18 Georgia,serif;
+  margin:8px 0 16px;
+  color:var(--forest);
+}
+.story p{
+  max-width:68ch;
+  margin:0 0 15px;
+}
+.pause-box{
+  margin:22px 0;
+  padding:16px 20px;
+  background:#fff8e4;
+  border-left:5px solid #e2a22e;
+  border-radius:0 14px 14px 0;
+}
+.pause-box h3{
+  margin:0 0 8px;
+  font-size:17px;
+  color:#6c4308;
+}
+.pause-box ul{
+  margin:0 0 12px;
+  padding-left:22px;
+}
+.pause-box li{margin-bottom:6px;font-size:16.5px}
+
+/* Libreta del detective */
+.notebook{
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed #dfbe78;
+}
+.notebook label{
+  display:block;
+  font-weight:700;
+  font-size:15.5px;
+  color:#5c3a08;
+  margin-bottom:6px;
+}
+.notebook textarea{
+  width:100%;
+  min-height:76px;
+  padding:10px 12px;
+  border:1px solid #d9c089;
+  border-radius:10px;
+  background:#fffdf8;
+  color:var(--ink);
+  resize:vertical;
+  font-size:16px;
+}
+.note-saved{
+  font-size:13px;
+  color:#6c5222;
+  margin-top:4px;
+  min-height:18px;
+}
+.recap-notes{
+  margin:14px 0 4px;
+  padding:12px 14px;
+  background:#fffdf6;
+  border:1px solid #e6d19e;
+  border-radius:10px;
+  font-size:15px;
+}
+.recap-notes strong{display:block;margin-bottom:6px;color:#5c3a08}
+.recap-notes p{margin:4px 0;color:#3a4e40}
+
+/* Práctica formativa */
+fieldset{
+  margin:18px 0;
+  padding:18px 20px;
+  background:#f4faf6;
+  border:1px solid #d0e5d7;
+  border-left:5px solid #2e855a;
+  border-radius:0 14px 14px 0;
+}
+fieldset h3{margin:0 0 6px;font-size:18px;color:var(--forest)}
+fieldset > p{margin:0 0 12px;max-width:66ch}
+fieldset label{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:7px 4px;
+  cursor:pointer;
+}
+fieldset input[type="radio"]{margin-top:5px;flex-shrink:0}
+.match-row{
+  display:grid;
+  grid-template-columns:1fr minmax(180px,230px);
+  gap:10px;
+  align-items:center;
+  padding:9px 0;
+  border-bottom:1px solid #d7e8dd;
+}
+.match-row:last-of-type{border-bottom:0;margin-bottom:8px}
+select{
+  width:100%;
+  padding:9px 10px;
+  border-radius:10px;
+  border:1px solid #a8c4b2;
+  background:#fff;
+  color:var(--ink);
+}
+.check-bar{margin-top:10px}
+output{
+  display:block;
+  margin-top:10px;
+  border-radius:10px;
+  font-size:15.5px;
+  font-weight:600;
+}
+output.ok{
+  padding:10px 14px;
+  background:var(--ok-bg);
+  border:1px solid var(--ok-border);
+  color:var(--ok-ink);
+}
+output.warn{
+  padding:10px 14px;
+  background:var(--warn-bg);
+  border:1px solid var(--warn-border);
+  color:var(--warn-ink);
+}
+
+.eval-cta{
+  margin-top:24px;
+  padding:18px 20px;
+  background:#edf6f0;
+  border-left:5px solid var(--forest);
+  border-radius:0 14px 14px 0;
+}
+.eval-cta p{margin:6px 0 14px}
+.btn-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:16px;
+}
+.secondary{
+  background:#fff;
+  color:var(--forest);
+  border:1.5px solid #aec9b8;
+}
+
+/* Diccionario */
+details.glossary{
+  margin:20px 0 6px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:12px 18px;
+}
+details.glossary summary{
+  cursor:pointer;
+  font-weight:700;
+  color:var(--forest);
+}
+.glossary-list{
+  margin:12px 0 4px;
+  padding:0;
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:10px;
+}
+.glossary-list li{
+  background:#f5faf7;
+  padding:10px 12px;
+  border-radius:10px;
+  font-size:15px;
+}
+
+/* Vista de evaluación */
+#examen{
+  max-width:1040px;
+  margin:18px auto;
+  padding:clamp(18px,3.5vw,32px);
+  background:#fff;
+  border-radius:18px;
+  border:1px solid var(--border);
+  box-shadow:0 6px 22px rgba(27,48,34,.08);
+}
+#examen small{color:#b83c45}
+.form-frame-wrap{
+  margin-top:18px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  background:#f8fbf9;
+}
+.form-frame-wrap iframe{
+  display:block;
+  width:100%;
+  height:760px;
+  border:0;
+}
+.teacher-notice{
+  margin-top:16px;
+  padding:18px 20px;
+  background:#fff7e3;
+  border:1px solid #e3b353;
+  border-radius:12px;
+  color:#5c3a08;
+}
+.teacher-notice code{
+  background:#fff;
+  padding:2px 6px;
+  border-radius:6px;
+  font-size:14.5px;
+}
+
+@media(max-width:720px){
+  .hero{grid-template-columns:1fr}
+  .photo{width:min(92%,340px);transform:rotate(0deg)}
+  .clues{grid-template-columns:1fr}
+  .match-row{grid-template-columns:1fr}
+  .mast small{margin-left:0;width:100%}
+  .form-frame-wrap iframe{height:640px}
+}
+</style>
+</head>
+<body>
+<main id="app-main">
+  <div class="mast">
+    <span class="seal" aria-hidden="true">🌱</span>
+    <span class="mast-title">Detectives de lectura</span>
+    <small id="grade-badge"></small>
+  </div>
+
+  <header class="hero">
+    <div>
+      <small id="case-kicker"></small>
+      <h1 id="case-title"></h1>
+      <p id="case-teaser"></p>
+      <div class="hero-actions">
+        <button id="open" class="gold" type="button">Abrir el expediente →</button>
+        <button id="jump-practice" class="ghost-light" type="button">Ir a la práctica</button>
+      </div>
+    </div>
+    <figure class="photo">
+      <div class="scene" role="img" aria-label="Ventana soleada del salón de tercero con un vaso de tierra sobre la mesa, un charquito de agua alrededor, migas de galleta y una pluma gris en el borde.">
+        <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Pared del salón -->
+          <rect width="400" height="250" fill="#eef6ef"/>
+          <!-- Ventana abierta con cielo y árbol -->
+          <rect x="44" y="18" width="190" height="122" rx="4" fill="#c7ebfa" stroke="#7c9c8c" stroke-width="5"/>
+          <!-- Sol y copa de árbol afuera -->
+          <circle cx="86" cy="52" r="16" fill="#ffe17d"/>
+          <path d="M150 136 Q162 96 196 92 Q222 88 232 118 L232 136 Z" fill="#67b377"/>
+          <path d="M160 116 Q186 108 228 112" stroke="#7b5a3c" stroke-width="4" fill="none"/>
+          <!-- Paloma gris asomada en la rama -->
+          <ellipse cx="195" cy="103" rx="13" ry="8" fill="#8b96a0"/>
+          <circle cx="185" cy="96" r="6" fill="#9ca6af"/>
+          <polygon points="179,96 173,98 179,100" fill="#e5a13e"/>
+          <circle cx="183" cy="95" r="1.2" fill="#1d252c"/>
+          <!-- Borde de la ventana -->
+          <rect x="34" y="136" width="210" height="12" rx="3" fill="#d9c6a3" stroke="#9b8663" stroke-width="2"/>
+          <!-- Migas de galleta en el borde -->
+          <circle cx="88" cy="141" r="2.5" fill="#b87b3c"/>
+          <circle cx="96" cy="143" r="2" fill="#c78b4a"/>
+          <circle cx="104" cy="140" r="2.5" fill="#b87b3c"/>
+          <!-- Pluma gris pequeña -->
+          <path d="M128 142 Q144 134 158 141 Q144 146 128 142 Z" fill="#9aa5ae"/>
+          <line x1="125" y1="143" x2="156" y2="141" stroke="#6d7882" stroke-width="1.4"/>
+          <!-- Mesa de ciencias -->
+          <rect x="28" y="182" width="344" height="16" rx="3" fill="#b57a4a"/>
+          <rect x="28" y="178" width="344" height="6" fill="#d89d68"/>
+          <rect x="48" y="198" width="12" height="52" fill="#8d5b34"/>
+          <rect x="340" y="198" width="12" height="52" fill="#8d5b34"/>
+          <!-- Charquito de agua alrededor del vaso -->
+          <ellipse cx="288" cy="179" rx="44" ry="8" fill="#7bc9e3" opacity=".78"/>
+          <!-- Vaso de cartón de Sofía con tierra -->
+          <polygon points="264,126 312,126 305,178 271,178" fill="#f5dfb3" stroke="#b3925c" stroke-width="2.5"/>
+          <ellipse cx="288" cy="126" rx="24" ry="6" fill="#704a2d"/>
+          <!-- Hoyito en la tierra -->
+          <ellipse cx="289" cy="126" rx="8" ry="3" fill="#3f2817"/>
+          <!-- Etiqueta Sofía -->
+          <rect x="272" y="146" width="32" height="14" rx="3" fill="#fff"/>
+          <text x="288" y="156" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="9" fill="#235739">Sofía</text>
+          <!-- Tres frijoles escondidos debajo de la mesa -->
+          <ellipse cx="268" cy="236" rx="5" ry="3.2" fill="#7d3b2b"/>
+          <ellipse cx="280" cy="240" rx="5" ry="3.2" fill="#7d3b2b"/>
+          <ellipse cx="292" cy="235" rx="5" ry="3.2" fill="#7d3b2b"/>
+        </svg>
+      </div>
+      <figcaption id="photo-caption"></figcaption>
+    </figure>
+  </header>
+
+  <div class="status">
+    <strong>Mi investigación</strong>
+    <progress id="progress-bar" value="0" max="3" aria-label="Capítulos leídos"></progress>
+    <span id="count" class="status-meta" aria-live="polite">0 de 3 capítulos leídos</span>
+  </div>
+
+  <h2 class="boardtitle">Mi tablero de pistas</h2>
+  <div class="clues" id="clues-grid"></div>
+
+  <nav id="case-nav" hidden aria-label="Partes del caso"></nav>
+
+  <div id="panels-root"></div>
+
+  <details class="glossary">
+    <summary>Diccionario del caso</summary>
+    <ul class="glossary-list" id="glossary-list"></ul>
+  </details>
+</main>
+
+<section id="examen" hidden>
+  <small id="exam-badge"></small>
+  <h2 tabindex="-1">Resuelve el caso</h2>
+  <p id="exam-intro"></p>
+  <div id="exam-form-area"></div>
+</section>
+
+<script>
+/* ============================================================================
+   PLANTILLA EDITABLE · DETECTIVES DE LECTURA · 3.º GRADO
+   ============================================================================ */
+const CASO = {
+  id: 'detectives-3ro-semillas-perdidas-v1',
+  grado: 'ESPAÑOL · 3.º GRADO',
+  expediente: 'EXPEDIENTE DEL SALÓN DE CLASES',
+  titulo: 'El misterio de las semillas perdidas',
+  intro: 'Sofía sembró tres semillas de frijol en su vaso. Al volver del recreo ya no estaban. ¿Qué pasó junto a la ventana?',
+  pieFoto: 'Salón de 3.º grado · La mesa de ciencias junto a la ventana',
+
+  // PEGA AQUÍ EL ENLACE DE TU GOOGLE FORM DE 3.º GRADO:
+  formUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSeXR4mlzDV3V6sow_BkYyakNBc7LvewUkec8z17n5Q7GJD2-w/viewform?usp=header',
+
+  pistas: [
+    {
+      color: '#2b8a64',
+      icono: '🪶',
+      titulo: 'La pluma y las migas',
+      pregunta: '¿Qué dos pistas vio Sofía cerca de la ventana? ¿Por qué no pudo ser el perrito?'
+    },
+    {
+      color: '#2e7fb8',
+      icono: '💧',
+      titulo: 'Las patitas y el charquito',
+      pregunta: 'La paloma estuvo en la ventana, pero ¿por qué había agua alrededor del vaso?'
+    },
+    {
+      color: '#d9822b',
+      icono: '🫘',
+      titulo: 'La regadera azul',
+      pregunta: '¿Cómo ayudó Lucas a explicar dónde estaban los tres frijoles de Sofía?'
+    }
+  ],
+
+  capitulos: [
+    {
+      navTitulo: 'La tierra',
+      color: '#2b8a64',
+      titulo: 'La tierra removida',
+      parrafos: [
+        'El lunes por la mañana, los niños de tercer grado sembraron semillas de frijol en vasos de cartón. Pusieron todos los vasos en la mesa junto a la ventana abierta para que les diera el sol.',
+        'Al volver del recreo, Sofía corrió a mirar su vaso. La tierra tenía un hoyito y sus tres semillas de frijol ya no estaban. Sobre la mesa, cerca de la ventana, había unas migas de galleta y una pluma gris muy pequeña.',
+        'Diego miró el vaso vacío y dijo rápido:',
+        '—¡Seguro fue el perrito que a veces entra al patio!',
+        'Sofía miró hacia arriba, hacia la ventana alta del salón, y luego miró la pluma gris.',
+        '—El perrito es muy pequeño y no puede subir hasta la ventana —respondió Sofía—. Antes de adivinar, miremos bien las pistas.'
+      ],
+      pausaTitulo: 'Pausa de detective · Observar pistas',
+      preguntas: [
+        '¿Qué dos pistas encontró Sofía cerca de la ventana?',
+        '¿Por qué Sofía sabe que no pudo ser el perrito?'
+      ],
+      etiquetaNota: 'Mi idea del Capítulo 1 (se guardará en tu Chromebook):',
+      placeholderNota: 'Creo que las semillas desaparecieron porque...'
+    },
+    {
+      navTitulo: 'Las huellas',
+      color: '#2e7fb8',
+      titulo: 'Huellas en la ventana',
+      parrafos: [
+        'Sofía y Diego se acercaron a la ventana. En el borde había dos huellas pequeñitas con tierra seca. Parecían tres rayitas juntas, como patitas muy delgadas.',
+        'Diego se dio una palmadita en la frente.',
+        '—¡Ya me acordé! Antes del recreo me comí una galleta aquí y se me cayeron unas migas en el borde.',
+        'En ese momento oyeron un sonido suave afuera: ¡pío, pío! En la rama del árbol frente a la ventana había una paloma gris mirando hacia el salón.',
+        '—¡Listo! —dijo Diego—. La paloma vino por mis migas y también se comió tus frijoles.',
+        'Sofía tocó la mesa alrededor de su vaso y frunció el ceño.',
+        '—Espera, Diego. Las migas están en la ventana, pero mi vaso está más lejos y tiene un charquito de agua alrededor. ¿Por qué está mojado si la maestra todavía no ha regado las plantas?'
+      ],
+      pausaTitulo: 'Pausa de detective · Comprobar la idea',
+      preguntas: [
+        '¿Qué pistas muestran que la paloma estuvo en la ventana?',
+        '¿Qué pista del vaso hace dudar a Sofía de que la paloma se comió sus frijoles?'
+      ],
+      etiquetaNota: 'Mi idea del Capítulo 2:',
+      placeholderNota: 'Ahora pienso que el charquito de agua apareció porque...'
+    },
+    {
+      navTitulo: 'El charquito',
+      color: '#d9822b',
+      titulo: 'El charquito de agua',
+      parrafos: [
+        'Justo en ese momento entró Lucas con una regadera azul en la mano. Al ver a Sofía mirando su vaso, bajó la mirada y dijo:',
+        '—Sofía, perdón. Cuando salíamos al recreo, tropecé sin querer con la mesa y tu vaso se cayó de lado. La tierra se regó y la volví a recoger con cuidado. Luego le eché un poquito de agua para acomodarla, pero no vi dónde quedaron tus semillas.',
+        'Sofía y Diego se agacharon debajo de la mesa. Junto a una pata, allí estaban los tres frijoles, sanos y salvos.',
+        'Sofía los recogió feliz y los volvió a sembrar. Entonces entendieron todo: la paloma gris solo había entrado por las migas de galleta de Diego, y las semillas habían rodado al suelo cuando Lucas tropezó.',
+        '—Primero culpé al perrito y después a la paloma —dijo Diego riéndose—. ¡Qué bueno que seguimos buscando pistas!'
+      ],
+      pausaTitulo: 'Pausa de detective · Pensar en cómo pensé',
+      preguntas: [
+        'Lee tus notas anteriores: ¿qué pensaste al principio y qué pista te ayudó a descubrir la verdad?'
+      ],
+      etiquetaNota: 'Lo que descubrí al final:',
+      placeholderNota: 'Al principio pensé que..., pero al ver la pista de... descubrí que...'
+    }
+  ],
+
+  practica: [
+    {
+      tipo: 'radio',
+      titulo: '1. ¿Por qué no pudo ser el perrito?',
+      enunciado: 'En el Capítulo 1, ¿por qué Sofía dijo que el perrito no había tomado las semillas?',
+      opciones: [
+        'Porque el perrito no come galletas.',
+        'Porque el perrito es muy pequeño y no puede subir hasta la ventana alta.',
+        'Porque la ventana estaba cerrada con llave.'
+      ],
+      correcta: 1,
+      ok: '¡Muy bien! Sofía miró la ventana alta y supo que el perrito no podía llegar hasta allí.',
+      pista: 'Vuelve a mirar lo que dijo Sofía al final del Capítulo 1 sobre la ventana.'
+    },
+    {
+      tipo: 'radio',
+      titulo: '2. Verdadero o falso',
+      enunciado: 'La paloma gris se comió las tres semillas de frijol de Sofía.',
+      opciones: [
+        'Verdadero',
+        'Falso'
+      ],
+      correcta: 1,
+      ok: '¡Exacto! La paloma solo vino por las migas de galleta; los frijoles estaban debajo de la mesa.',
+      pista: 'Recuerda dónde encontraron Sofía y Diego los tres frijoles en el Capítulo 3.'
+    },
+    {
+      tipo: 'clasificar',
+      titulo: '3. Une cada pista con su dueño',
+      enunciado: 'Elige quién dejó cada pista en el salón:',
+      categorias: [
+        { valor: 'diego', texto: 'Diego' },
+        { valor: 'paloma', texto: 'La paloma gris' },
+        { valor: 'lucas', texto: 'Lucas' }
+      ],
+      items: [
+        { texto: 'Las migas de galleta en el borde de la ventana.', correcta: 'diego' },
+        { texto: 'La pluma gris y las huellas de patitas pequeñas.', correcta: 'paloma' },
+        { texto: 'El charquito de agua alrededor del vaso.', correcta: 'lucas' }
+      ],
+      ok: '¡Excelente trabajo de detective! Uniste cada pista con la persona o animal correcto.',
+      pista: 'Piensa quién comió galleta, quién dejó la pluma gris y quién usó la regadera azul.'
+    }
+  ],
+
+  glosario: [
+    { termino: 'Semilla', definicion: 'Granito de donde nace una nueva planta cuando se siembra en tierra con agua y sol.' },
+    { termino: 'Borde', definicion: 'Orilla o parte de afuera de una ventana o de una mesa.' },
+    { termino: 'Regadera', definicion: 'Recipiente con boquilla que se usa para echar agua a las plantas.' },
+    { termino: 'Tropezar', definicion: 'Chocar sin querer con algo al caminar.' }
+  ]
+};
+
+/* ============================================================================
+   MOTOR DE LA APLICACIÓN (con guardado automático en localStorage)
+   ============================================================================ */
+(function(){
+  const STORAGE_KEY = 'detectives-' + CASO.id;
+  const state = {
+    completed: 0,
+    activePanel: null,
+    enEvaluacion: false,
+    notes: ['', '', '']
+  };
+
+  function loadState(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return;
+      const saved = JSON.parse(raw);
+      if(typeof saved.completed === 'number') state.completed = Math.max(0, Math.min(3, saved.completed));
+      if(typeof saved.activePanel === 'number') state.activePanel = Math.max(0, Math.min(4, saved.activePanel));
+      if(typeof saved.enEvaluacion === 'boolean') state.enEvaluacion = saved.enEvaluacion;
+      if(Array.isArray(saved.notes)) state.notes = [saved.notes[0]||'', saved.notes[1]||'', saved.notes[2]||''];
+    }catch{}
+  }
+
+  function saveState(){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        completed: state.completed,
+        activePanel: state.activePanel,
+        enEvaluacion: state.enEvaluacion,
+        notes: state.notes
+      }));
+    }catch{}
+  }
+
+  function escapeHtml(str){
+    return String(str)
+      .replace(/&/g,'&amp;')
+      .replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;');
+  }
+
+  function buildFormUrls(rawUrl){
+    const clean = (rawUrl || '').trim();
+    if(!clean || !/^https:\/\/docs\.google\.com\/forms\//i.test(clean)) return null;
+    const base = clean.split('?')[0];
+    return {
+      openUrl: clean,
+      embedUrl: base + '?embedded=true'
+    };
+  }
+
+  document.title = CASO.titulo + ' · Detectives de lectura';
+  document.getElementById('grade-badge').textContent = CASO.grado;
+  document.getElementById('case-kicker').textContent = CASO.expediente;
+  document.getElementById('case-title').textContent = CASO.titulo;
+  document.getElementById('case-teaser').textContent = CASO.intro;
+  document.getElementById('photo-caption').textContent = CASO.pieFoto;
+  document.getElementById('exam-badge').textContent = 'EVALUACIÓN · ' + CASO.grado;
+
+  const cluesGrid = document.getElementById('clues-grid');
+  cluesGrid.innerHTML = CASO.pistas.map((p, i) => `
+    <div class="clue" data-clue="${i}" style="--accent:${p.color}">
+      <span class="token" aria-hidden="true">◇</span>
+      <small>Capítulo ${i + 1}</small>
+      <strong>Pista por descubrir</strong>
+      <p>Se revela al terminar este capítulo.</p>
+    </div>
+  `).join('');
+
+  const nav = document.getElementById('case-nav');
+  nav.innerHTML = CASO.capitulos.map((c, i) => `
+    <button type="button" data-go="${i}" aria-controls="p${i}" aria-pressed="false" style="--color:${c.color}">
+      <span>Capítulo ${i + 1}</span>${escapeHtml(c.navTitulo)}
+    </button>
+  `).join('') + `
+    <button type="button" data-go="3" aria-controls="p3" aria-pressed="false" style="--color:#1b7f79">
+      <span>Práctica</span>Tablero de pistas
+    </button>
+    <button type="button" hidden data-go="4" aria-controls="p4" aria-pressed="false" style="--color:#c94a53">
+      <span>Evaluación</span>Resolver el caso
+    </button>
+  `;
+
+  const panelsRoot = document.getElementById('panels-root');
+  let panelsHtml = '';
+
+  CASO.capitulos.forEach((cap, idx) => {
+    const isLast = idx === CASO.capitulos.length - 1;
+    const recapBlock = isLast ? `
+      <div class="recap-notes" id="recap-notes">
+        <strong>Tus ideas de los capítulos anteriores:</strong>
+        <p id="recap-n0"></p>
+        <p id="recap-n1"></p>
+      </div>
+    ` : '';
+
+    panelsHtml += `
+      <section class="panel" hidden id="p${idx}">
+        <small>LECTURA · CAPÍTULO ${idx + 1} DE ${CASO.capitulos.length}</small>
+        <h2 tabindex="-1">${escapeHtml(cap.titulo)}</h2>
+        <div class="story">
+          ${cap.parrafos.map(p => `<p>${escapeHtml(p)}</p>`).join('')}
+        </div>
+        <aside class="pause-box">
+          <h3>${escapeHtml(cap.pausaTitulo)}</h3>
+          <ul>${cap.preguntas.map(q => `<li>${escapeHtml(q)}</li>`).join('')}</ul>
+          ${recapBlock}
+          <div class="notebook">
+            <label for="note-${idx}">${escapeHtml(cap.etiquetaNota)}</label>
+            <textarea id="note-${idx}" data-note="${idx}" placeholder="${escapeHtml(cap.placeholderNota)}"></textarea>
+            <div class="note-saved" id="note-status-${idx}" aria-live="polite"></div>
+          </div>
+        </aside>
+        <div class="btn-row">
+          ${idx > 0 ? `<button type="button" class="secondary" data-go="${idx - 1}">← Capítulo anterior</button>` : ''}
+          ${isLast
+            ? `<button type="button" data-finish="3">Terminé de leer · Guardar última pista →</button>`
+            : `<button type="button" data-next="${idx + 1}">Guardar pista y seguir →</button>`
+          }
+        </div>
+      </section>
+    `;
+  });
+
+  const practicaHtml = CASO.practica.map((q, qi) => {
+    if(q.tipo === 'clasificar'){
+      const opts = '<option value="">Elige una opción</option>' +
+        q.categorias.map(c => `<option value="${escapeHtml(c.valor)}">${escapeHtml(c.texto)}</option>`).join('');
+      const rows = q.items.map((it, ii) => `
+        <div class="match-row">
+          <span>${escapeHtml(it.texto)}</span>
+          <select aria-label="Opción para pista ${ii + 1}" data-item="${ii}">${opts}</select>
+        </div>
+      `).join('');
+      return `
+        <fieldset data-q="${qi}">
+          <h3>${escapeHtml(q.titulo)}</h3>
+          <p>${escapeHtml(q.enunciado)}</p>
+          ${rows}
+          <div class="check-bar">
+            <button type="button" data-check="${qi}">Comprobar</button>
+          </div>
+          <output aria-live="polite"></output>
+        </fieldset>
+      `;
+    }
+    const radios = q.opciones.map((op, oi) => `
+      <label><input type="radio" name="q${qi}" value="${oi}"> <span>${escapeHtml(op)}</span></label>
+    `).join('');
+    return `
+      <fieldset data-q="${qi}">
+        <h3>${escapeHtml(q.titulo)}</h3>
+        <p>${escapeHtml(q.enunciado)}</p>
+        ${radios}
+        <div class="check-bar">
+          <button type="button" data-check="${qi}">Comprobar</button>
+        </div>
+        <output aria-live="polite"></output>
+      </fieldset>
+    `;
+  }).join('');
+
+  panelsHtml += `
+    <section class="panel" hidden id="p3">
+      <small>PRÁCTICA SIN NOTA</small>
+      <h2 tabindex="-1">Tablero de práctica</h2>
+      <p>Ensaya con estas tres preguntas antes de empezar tu evaluación.</p>
+      ${practicaHtml}
+      <aside class="eval-cta">
+        <strong>Tu avance</strong>
+        <p id="estado-entrega" aria-live="polite"></p>
+        <div class="btn-row">
+          <button type="button" id="retomar">Seguir leyendo →</button>
+          <button type="button" hidden id="form-practica" class="gold" data-go="4">Ir a la evaluación →</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel" hidden id="p4">
+      <small>PASO FINAL</small>
+      <h2 tabindex="-1">¿Listo para resolver el caso?</h2>
+      <p>Ya reuniste las tres pistas. Puedes repasar el cuento una última vez. Al pulsar <strong>«Empezar la evaluación»</strong>, se cerrará la lectura para responder el formulario.</p>
+      <div class="btn-row">
+        <button type="button" class="secondary" data-go="0">Repasar la lectura</button>
+        <button type="button" class="secondary" data-go="3">Ir a la práctica</button>
+        <button type="button" class="gold" id="empezar">Empezar la evaluación →</button>
+      </div>
+    </section>
+  `;
+  panelsRoot.innerHTML = panelsHtml;
+
+  document.getElementById('glossary-list').innerHTML = CASO.glosario.map(g =>
+    `<li><strong>${escapeHtml(g.termino)}:</strong> ${escapeHtml(g.definicion)}</li>`
+  ).join('');
+
+  const panels = document.querySelectorAll('.panel');
+  const clueCards = document.querySelectorAll('.clue');
+  const progressBar = document.getElementById('progress-bar');
+  const countEl = document.getElementById('count');
+  const retomarBtn = document.getElementById('retomar');
+  const formPracticaBtn = document.getElementById('form-practica');
+  const estadoEntrega = document.getElementById('estado-entrega');
+  const openBtn = document.getElementById('open');
+
+  function syncRecapNotes(){
+    const r0 = document.getElementById('recap-n0');
+    const r1 = document.getElementById('recap-n1');
+    if(!r0 || !r1) return;
+    r0.innerHTML = '<strong>Capítulo 1:</strong> ' + (state.notes[0].trim() ? escapeHtml(state.notes[0].trim()) : '<em>Todavía sin nota.</em>');
+    r1.innerHTML = '<strong>Capítulo 2:</strong> ' + (state.notes[1].trim() ? escapeHtml(state.notes[1].trim()) : '<em>Todavía sin nota.</em>');
+  }
+
+  function updateUI(){
+    const pendiente = state.completed < 3;
+    progressBar.value = state.completed;
+    countEl.textContent = state.completed + ' de 3 capítulos leídos';
+
+    retomarBtn.hidden = !pendiente;
+    formPracticaBtn.hidden = pendiente;
+    estadoEntrega.textContent = pendiente
+      ? 'Has leído ' + state.completed + ' de 3 capítulos. Sigue con el capítulo ' + (state.completed + 1) + ' para abrir la evaluación.'
+      : '¡Terminaste los tres capítulos! Ya puedes pasar a la evaluación final.';
+
+    clueCards.forEach((card, i) => {
+      if(i < state.completed){
+        const p = CASO.pistas[i];
+        card.classList.add('unlocked');
+        card.querySelector('.token').textContent = p.icono;
+        card.querySelector('strong').textContent = p.titulo;
+        card.querySelector('p').textContent = p.pregunta;
+      }
+    });
+
+    nav.querySelectorAll('button').forEach((btn, i) => {
+      btn.disabled = i < 3 && i > state.completed;
+    });
+    document.querySelectorAll('[data-go="4"]').forEach(btn => {
+      btn.hidden = pendiente;
+    });
+
+    document.querySelectorAll('[data-note]').forEach(ta => {
+      const idx = Number(ta.dataset.note);
+      if(ta.value !== state.notes[idx]) ta.value = state.notes[idx];
+    });
+    syncRecapNotes();
+  }
+
+  function showPanel(n, opts){
+    if((n < 3 && n > state.completed) || (n === 4 && state.completed < 3)) return;
+    if(state.enEvaluacion) return;
+    state.activePanel = n;
+    saveState();
+    nav.hidden = false;
+    openBtn.textContent = 'Volver al expediente →';
+    panels.forEach((p, i) => p.hidden = i !== n);
+    nav.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
+    syncRecapNotes();
+    if(!opts || !opts.skipScroll){
+      const heading = panels[n].querySelector('h2');
+      if(heading){
+        heading.focus();
+        panels[n].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+  }
+
+  function abrirEvaluacion(){
+    state.enEvaluacion = true;
+    saveState();
+    document.getElementById('app-main').hidden = true;
+    const examen = document.getElementById('examen');
+    examen.hidden = false;
+
+    const urls = buildFormUrls(CASO.formUrl);
+    const intro = document.getElementById('exam-intro');
+    const area = document.getElementById('exam-form-area');
+
+    if(urls){
+      intro.innerHTML = 'Completa el formulario con tu cuenta del colegio y pulsa <strong>Enviar</strong> al terminar. Si no carga aquí, usa este botón para abrirlo aparte.';
+      area.innerHTML = `
+        <a class="entrega" href="${escapeHtml(urls.openUrl)}" target="_blank" rel="noopener">Abrir el formulario en otra pestaña ↗</a>
+        <div class="form-frame-wrap">
+          <iframe title="Evaluación de lectura de tercer grado" src="${escapeHtml(urls.embedUrl)}"></iframe>
+        </div>
+      `;
+    }else{
+      intro.textContent = 'La lectura quedó bloqueada correctamente para el estudiante.';
+      area.innerHTML = `
+        <div class="teacher-notice">
+          <strong>Vista previa docente: falta enlazar el Google Form de 3.º grado.</strong>
+          <p>Pega el enlace de tu formulario dentro de <code>formUrl: '...'</code> al inicio del bloque <code>CASO</code> para activar el examen definitivo.</p>
+          <button type="button" id="salir-preview" class="secondary">← Volver al expediente (solo vista previa)</button>
+        </div>
+      `;
+      document.getElementById('salir-preview').addEventListener('click', () => {
+        state.enEvaluacion = false;
+        saveState();
+        examen.hidden = true;
+        document.getElementById('app-main').hidden = false;
+        showPanel(4);
+      });
+    }
+    examen.querySelector('h2').focus();
+  }
+
+  function finishChapter(nextCap){
+    if(nextCap > state.completed + 1) return;
+    state.completed = Math.max(state.completed, nextCap);
+    saveState();
+    updateUI();
+    showPanel(nextCap === 3 ? 3 : nextCap);
+  }
+
+  openBtn.addEventListener('click', () => showPanel(Math.min(state.completed, 2)));
+  document.getElementById('jump-practice').addEventListener('click', () => showPanel(3));
+  retomarBtn.addEventListener('click', () => showPanel(Math.min(state.completed, 2)));
+
+  document.querySelectorAll('[data-go]').forEach(btn => {
+    btn.addEventListener('click', () => showPanel(Number(btn.dataset.go)));
+  });
+  document.querySelectorAll('[data-next]').forEach(btn => {
+    btn.addEventListener('click', () => finishChapter(Number(btn.dataset.next)));
+  });
+  document.querySelector('[data-finish]').addEventListener('click', () => finishChapter(3));
+
+  document.getElementById('empezar').addEventListener('click', () => {
+    if(state.completed !== 3) return;
+    abrirEvaluacion();
+  });
+
+  document.querySelectorAll('[data-note]').forEach(ta => {
+    ta.addEventListener('input', () => {
+      const idx = Number(ta.dataset.note);
+      state.notes[idx] = ta.value;
+      saveState();
+      syncRecapNotes();
+      const status = document.getElementById('note-status-' + idx);
+      if(status) status.textContent = ta.value.trim() ? 'Nota guardada automáticamente en tu perfil.' : '';
+    });
+  });
+
+  document.querySelectorAll('[data-check]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const qi = Number(btn.dataset.check);
+      const q = CASO.practica[qi];
+      const field = btn.closest('fieldset');
+      const out = field.querySelector('output');
+
+      if(q.tipo === 'clasificar'){
+        const selects = Array.from(field.querySelectorAll('select'));
+        if(!selects.every(s => s.value)){
+          out.className = 'warn';
+          out.textContent = 'Elige una respuesta en cada espacio antes de comprobar.';
+          return;
+        }
+        const wrong = [];
+        selects.forEach((s, idx) => {
+          if(s.value !== q.items[idx].correcta) wrong.push(idx + 1);
+        });
+        if(wrong.length === 0){
+          out.className = 'ok';
+          out.textContent = q.ok;
+        }else{
+          out.className = 'warn';
+          out.textContent = 'Revisa la pista ' + wrong.join(' y ') + '. ' + q.pista;
+        }
+        return;
+      }
+
+      const checked = field.querySelector('input[type="radio"]:checked');
+      if(!checked){
+        out.className = 'warn';
+        out.textContent = 'Elige una opción antes de comprobar.';
+        return;
+      }
+      if(Number(checked.value) === q.correcta){
+        out.className = 'ok';
+        out.textContent = q.ok;
+      }else{
+        out.className = 'warn';
+        out.textContent = q.pista + ' Inténtalo de nuevo.';
+      }
+    });
+  });
+
+  loadState();
+  updateUI();
+  if(state.enEvaluacion){
+    abrirEvaluacion();
+  }else if(typeof state.activePanel === 'number'){
+    const target = (state.activePanel < 3 && state.activePanel > state.completed) || (state.activePanel === 4 && state.completed < 3)
+      ? Math.min(state.completed, 2)
+      : state.activePanel;
+    showPanel(target, { skipScroll: true });
+  }else if(state.completed > 0){
+    showPanel(Math.min(state.completed, 2), { skipScroll: true });
+  }
+})();
+</script>
+</body>
+</html>
