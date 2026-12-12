@@ -76,22 +76,46 @@ main{
   letter-spacing:-.02em;
 }
 .hero p{
-  max-width:56ch;
+  max-width:58ch;
   color:#eaf2ff;
   margin:0;
 }
 
-.toolbar{
+.controls-panel{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:16px 18px;
+  margin:22px 0 18px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  box-shadow:0 4px 12px rgba(20,39,61,.04);
+}
+.toolbar-row{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:12px;
   flex-wrap:wrap;
-  margin:22px 0 16px;
+}
+.filter-group{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.filter-label{
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--muted);
+  min-width:78px;
 }
 .filters{
   display:flex;
-  gap:8px;
+  gap:7px;
   flex-wrap:wrap;
 }
 .filter-btn{
@@ -99,20 +123,29 @@ main{
   border:1.5px solid var(--border);
   background:#fff;
   color:var(--ink);
-  font:700 14.5px/1 inherit;
-  padding:9px 15px;
+  font:700 14px/1 inherit;
+  padding:8px 14px;
   border-radius:999px;
   transition:background .15s ease,color .15s ease,border-color .15s ease;
+}
+.filter-btn:hover{
+  border-color:#a9bdd8;
+  background:#f7fafe;
 }
 .filter-btn[aria-pressed="true"]{
   background:var(--navy);
   border-color:var(--navy);
   color:#fff;
 }
+.status-btn[aria-pressed="true"]{
+  background:var(--blue);
+  border-color:var(--blue);
+  color:#fff;
+}
 .count-label{
   color:var(--muted);
-  font-size:14.5px;
-  font-weight:600;
+  font-size:14px;
+  font-weight:700;
 }
 
 .grid{
@@ -131,22 +164,40 @@ main{
   gap:10px;
   box-shadow:0 4px 14px rgba(20,39,61,.05);
 }
+.card.is-archived{
+  border-top-color:#8a99ad;
+  background:#fafbfd;
+}
 .card-top{
   display:flex;
-  align-items:center;
+  align-items:flex-start;
   justify-content:space-between;
   gap:10px;
+}
+.badges{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
 }
 .badge{
   display:inline-block;
   font-size:12px;
   font-weight:800;
-  letter-spacing:.06em;
+  letter-spacing:.05em;
   text-transform:uppercase;
   color:var(--accent,var(--blue));
   background:#f3f7fc;
   padding:5px 10px;
   border-radius:999px;
+}
+.badge-term{
+  color:#314b6e;
+  background:#eaf0f8;
+}
+.badge-archived{
+  color:#5c6878;
+  background:#e7ecf2;
 }
 .icon{font-size:24px;line-height:1}
 .card h2{
@@ -195,6 +246,9 @@ main{
   color:#fff;
   flex:1;
 }
+.card.is-archived .btn-primary{
+  background:#5c6e85;
+}
 .btn-copy{
   background:#eef3fa;
   color:var(--navy);
@@ -203,6 +257,20 @@ main{
 .btn:focus-visible,.filter-btn:focus-visible{
   outline:3px solid #e07119;
   outline-offset:3px;
+}
+
+.empty-state{
+  grid-column:1 / -1;
+  background:var(--card);
+  border:1.5px dashed var(--border);
+  border-radius:18px;
+  padding:32px 20px;
+  text-align:center;
+  color:var(--muted);
+}
+.empty-state p{
+  margin:0 0 14px;
+  font-size:15.5px;
 }
 
 .toast{
@@ -245,18 +313,33 @@ footer{
   <header class="hero">
     <small>PORTAL DE CASOS INTERACTIVOS</small>
     <h1>Detectives de lectura</h1>
-    <p>Selecciona tu grado y abre el expediente asignado en Google Classroom. Cada caso guarda tu avance automáticamente en tu Chromebook.</p>
+    <p>Selecciona el trimestre y tu grado para abrir el expediente asignado en Google Classroom. Cada caso guarda tu avance automáticamente en tu Chromebook.</p>
   </header>
 
-  <div class="toolbar">
-    <div class="filters" role="group" aria-label="Filtrar por grado" id="filters"></div>
-    <span class="count-label" id="count-label" aria-live="polite"></span>
-  </div>
+  <section class="controls-panel" aria-label="Filtros de expedientes">
+    <div class="toolbar-row">
+      <div class="filter-group">
+        <span class="filter-label">Estado</span>
+        <div class="filters" role="group" aria-label="Filtrar por estado" id="status-filters"></div>
+      </div>
+      <span class="count-label" id="count-label" aria-live="polite"></span>
+    </div>
+
+    <div class="filter-group">
+      <span class="filter-label">Trimestre</span>
+      <div class="filters" role="group" aria-label="Filtrar por trimestre" id="term-filters"></div>
+    </div>
+
+    <div class="filter-group">
+      <span class="filter-label">Grado</span>
+      <div class="filters" role="group" aria-label="Filtrar por grado" id="filters"></div>
+    </div>
+  </section>
 
   <section class="grid" id="cards-grid" aria-label="Lista de expedientes"></section>
 
   <footer>
-    Detectives de lectura · Sube cada archivo HTML con el nombre corto indicado en cada tarjeta.
+    Detectives de lectura · Para archivar o reactivar una lectura en el portal, cambia su campo <code>estado</code> entre <code>'activo'</code> y <code>'archivado'</code> en GitHub.
   </footer>
 </main>
 
@@ -265,6 +348,8 @@ footer{
 <script>
 /* ============================================================================
    LISTA DE PROYECTOS (agrega aquí nuevos casos cuando los subas a GitHub)
+   - trimestre: '1', '2' o '3'
+   - estado:    'activo' (visible en la portada) o 'archivado' (oculto en la pestaña Archivados)
    ============================================================================ */
 const BASE_URL = 'https://vhiguera2026.github.io/detectives-lectura/';
 
@@ -272,6 +357,8 @@ const PROYECTOS = [
   {
     gradoFiltro: '3.º',
     etiqueta: '3.º Grado',
+    trimestre: '1',
+    estado: 'activo',
     icono: '🌱',
     color: '#2a754d',
     titulo: 'El misterio de las semillas perdidas',
@@ -281,6 +368,8 @@ const PROYECTOS = [
   {
     gradoFiltro: '4.º',
     etiqueta: '4.º Grado',
+    trimestre: '1',
+    estado: 'activo',
     icono: '📘',
     color: '#254d95',
     titulo: 'El misterio del libro azul',
@@ -290,6 +379,8 @@ const PROYECTOS = [
   {
     gradoFiltro: '5.º',
     etiqueta: '5.º A',
+    trimestre: '1',
+    estado: 'activo',
     icono: '🔎',
     color: '#5b52b8',
     titulo: 'El misterio del libro azul',
@@ -299,6 +390,8 @@ const PROYECTOS = [
   {
     gradoFiltro: '5.º',
     etiqueta: '5.º B',
+    trimestre: '1',
+    estado: 'activo',
     icono: '🔎',
     color: '#7c4ab8',
     titulo: 'El misterio del libro azul',
@@ -308,6 +401,8 @@ const PROYECTOS = [
   {
     gradoFiltro: '6.º',
     etiqueta: '6.º A',
+    trimestre: '1',
+    estado: 'activo',
     icono: '🧭',
     color: '#1f5e8a',
     titulo: 'El caso de la cápsula del tiempo',
@@ -317,6 +412,8 @@ const PROYECTOS = [
   {
     gradoFiltro: '6.º',
     etiqueta: '6.º B',
+    trimestre: '1',
+    estado: 'activo',
     icono: '🧭',
     color: '#b85c29',
     titulo: 'El caso de la cápsula del tiempo',
@@ -326,13 +423,19 @@ const PROYECTOS = [
 ];
 
 (function(){
+  let filtroEstado = 'activo';
+  let filtroTrimestre = 'Todos';
   let filtroActual = 'Todos';
+
+  const statusEl = document.getElementById('status-filters');
+  const termEl = document.getElementById('term-filters');
   const filtrosEl = document.getElementById('filters');
   const gridEl = document.getElementById('cards-grid');
   const countEl = document.getElementById('count-label');
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
 
+  const trimestres = ['Todos', '1', '2', '3'];
   const grados = ['Todos', ...Array.from(new Set(PROYECTOS.map(p => p.gradoFiltro)))];
 
   function showToast(msg){
@@ -369,6 +472,41 @@ const PROYECTOS = [
     document.body.removeChild(ta);
   }
 
+  function renderStatusFilters(){
+    const activos = PROYECTOS.filter(p => p.estado !== 'archivado').length;
+    const archivados = PROYECTOS.filter(p => p.estado === 'archivado').length;
+    const opciones = [
+      { id: 'activo', label: `Activos (${activos})` },
+      { id: 'archivado', label: `Archivados (${archivados})` },
+      { id: 'todos', label: `Todos (${PROYECTOS.length})` }
+    ];
+    statusEl.innerHTML = opciones.map(o => `
+      <button type="button" class="filter-btn status-btn" data-status="${o.id}" aria-pressed="${o.id === filtroEstado}">
+        ${o.label}
+      </button>
+    `).join('');
+    statusEl.querySelectorAll('[data-status]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        filtroEstado = btn.dataset.status;
+        renderAll();
+      });
+    });
+  }
+
+  function renderTermFilters(){
+    termEl.innerHTML = trimestres.map(t => `
+      <button type="button" class="filter-btn" data-term="${t}" aria-pressed="${t === filtroTrimestre}">
+        ${t === 'Todos' ? 'Todos los trimestres' : 'Trimestre ' + t}
+      </button>
+    `).join('');
+    termEl.querySelectorAll('[data-term]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        filtroTrimestre = btn.dataset.term;
+        renderAll();
+      });
+    });
+  }
+
   function renderFilters(){
     filtrosEl.innerHTML = grados.map(g => `
       <button type="button" class="filter-btn" data-filter="${g}" aria-pressed="${g === filtroActual}">
@@ -378,25 +516,52 @@ const PROYECTOS = [
     filtrosEl.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         filtroActual = btn.dataset.filter;
-        renderFilters();
-        renderCards();
+        renderAll();
       });
     });
   }
 
   function renderCards(){
-    const lista = filtroActual === 'Todos'
-      ? PROYECTOS
-      : PROYECTOS.filter(p => p.gradoFiltro === filtroActual);
+    const lista = PROYECTOS.filter(p => {
+      const estadoItem = p.estado === 'archivado' ? 'archivado' : 'activo';
+      const okEstado = filtroEstado === 'todos' || estadoItem === filtroEstado;
+      const okTrimestre = filtroTrimestre === 'Todos' || String(p.trimestre) === filtroTrimestre;
+      const okGrado = filtroActual === 'Todos' || p.gradoFiltro === filtroActual;
+      return okEstado && okTrimestre && okGrado;
+    });
 
-    countEl.textContent = lista.length + (lista.length === 1 ? ' expediente disponible' : ' expedientes disponibles');
+    countEl.textContent = lista.length + (lista.length === 1 ? ' expediente visible' : ' expedientes visibles');
+
+    if(lista.length === 0){
+      gridEl.innerHTML = `
+        <div class="empty-state">
+          <p>No hay expedientes en esta combinación de filtros todavía.</p>
+          <button type="button" class="btn btn-copy" id="reset-filters-btn">Mostrar todos los activos</button>
+        </div>
+      `;
+      const resetBtn = document.getElementById('reset-filters-btn');
+      if(resetBtn){
+        resetBtn.addEventListener('click', () => {
+          filtroEstado = 'activo';
+          filtroTrimestre = 'Todos';
+          filtroActual = 'Todos';
+          renderAll();
+        });
+      }
+      return;
+    }
 
     gridEl.innerHTML = lista.map((p, i) => {
       const fullUrl = BASE_URL + p.archivo;
+      const isArchived = p.estado === 'archivado';
       return `
-        <article class="card" style="--accent:${p.color}">
+        <article class="card${isArchived ? ' is-archived' : ''}" style="--accent:${p.color}">
           <div class="card-top">
-            <span class="badge">${p.etiqueta}</span>
+            <div class="badges">
+              <span class="badge">${p.etiqueta}</span>
+              <span class="badge badge-term">Trimestre ${p.trimestre}</span>
+              ${isArchived ? '<span class="badge badge-archived">Archivado</span>' : ''}
+            </div>
             <span class="icon" aria-hidden="true">${p.icono}</span>
           </div>
           <h2>${p.titulo}</h2>
@@ -418,8 +583,14 @@ const PROYECTOS = [
     });
   }
 
-  renderFilters();
-  renderCards();
+  function renderAll(){
+    renderStatusFilters();
+    renderTermFilters();
+    renderFilters();
+    renderCards();
+  }
+
+  renderAll();
 })();
 </script>
 </body>
