@@ -1,0 +1,1250 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El misterio de las estrellas de Calle Brisa · Detectives de lectura 4.º</title>
+<style>
+:root{
+  --ink:#14273d;
+  --muted:#53667e;
+  --navy:#16345a;
+  --blue:#254d95;
+  --amber:#c97a16;
+  --gold:#f6c445;
+  --gold-soft:#fff7df;
+  --green:#1f7a4c;
+  --green-bg:#eaf8f0;
+  --warn:#a8570e;
+  --warn-bg:#fff4e6;
+  --bg:#f2f5fa;
+  --card:#ffffff;
+  --border:#d7e1ee;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17.5px/1.62 'Segoe UI',Roboto,system-ui,-apple-system,Arial,sans-serif;
+}
+main{
+  max-width:1040px;
+  margin:0 auto;
+  padding:clamp(14px,3vw,30px);
+}
+.mast{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  padding-bottom:14px;
+  flex-wrap:wrap;
+}
+.seal{
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  border-radius:10px;
+  background:var(--navy);
+  color:var(--gold);
+  font-size:19px;
+}
+.portal-link{
+  margin-left:auto;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:700;
+  color:var(--blue);
+  background:#e9f0fb;
+  padding:6px 12px;
+  border-radius:999px;
+}
+.portal-link:hover{background:#dce7f8}
+.mast small{
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.hero{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(260px,.95fr);
+  gap:clamp(18px,3vw,32px);
+  align-items:center;
+  border-radius:24px;
+  padding:clamp(22px,3.8vw,40px);
+  color:#fff;
+  background:
+    radial-gradient(ellipse at 88% 110%,#4a79be,transparent 62%),
+    linear-gradient(118deg,#102a4c,#1d457c 64%,#2b548f);
+  box-shadow:0 12px 28px rgba(16,42,76,.18);
+}
+@media (max-width:780px){
+  .hero{grid-template-columns:1fr}
+}
+.hero small{
+  display:inline-block;
+  color:#ffd978;
+  font-weight:800;
+  letter-spacing:.12em;
+  font-size:12px;
+  text-transform:uppercase;
+}
+.hero h1{
+  font:800 clamp(28px,4vw,44px)/1.08 Georgia,'Times New Roman',serif;
+  margin:10px 0 12px;
+  letter-spacing:-.02em;
+}
+.hero p{
+  color:#eaf2ff;
+  margin:0 0 20px;
+  max-width:48ch;
+  font-size:16.5px;
+}
+.polaroid{
+  background:#fffdf7;
+  padding:12px 12px 14px;
+  border-radius:6px;
+  box-shadow:0 12px 26px rgba(9,22,42,.34);
+  transform:rotate(1.4deg);
+  position:relative;
+}
+.polaroid::before{
+  content:"";
+  position:absolute;
+  top:-10px;
+  left:50%;
+  transform:translateX(-50%) rotate(-2deg);
+  width:92px;
+  height:20px;
+  background:rgba(246,210,126,.82);
+  border-radius:2px;
+}
+.polaroid svg{
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:3px;
+}
+.polaroid figcaption{
+  margin-top:8px;
+  text-align:center;
+  color:#405166;
+  font:italic 13px/1.3 Georgia,serif;
+}
+
+.btn{
+  cursor:pointer;
+  border:0;
+  border-radius:12px;
+  padding:12px 18px;
+  font:700 15.5px/1.15 inherit;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  text-decoration:none;
+  transition:filter .14s ease,transform .12s ease;
+}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:translateY(1px)}
+.btn-gold{background:var(--gold);color:#14273d}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-soft{background:#ebf1fa;color:var(--navy);border:1px solid #cdd9ea}
+.btn:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{
+  outline:3px solid #e07119;
+  outline-offset:3px;
+}
+
+.progress-bar{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:14px 18px;
+  margin:18px 0 20px;
+  box-shadow:0 4px 12px rgba(20,39,61,.04);
+}
+.progress-bar strong{font-size:15px;color:var(--navy)}
+.track{
+  flex:1;
+  min-width:160px;
+  height:10px;
+  background:#e3ebf5;
+  border-radius:999px;
+  overflow:hidden;
+}
+.fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--blue),var(--amber));
+  border-radius:999px;
+  transition:width .3s ease;
+}
+.progress-count{font-size:14.5px;font-weight:700;color:var(--muted)}
+
+.section-title{
+  font:800 22px/1.2 Georgia,serif;
+  color:var(--navy);
+  margin:0 0 12px;
+}
+.board{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+  margin-bottom:18px;
+}
+.clue-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-top:4px solid var(--c,#254d95);
+  border-radius:16px;
+  padding:15px 16px;
+  box-shadow:0 4px 12px rgba(20,39,61,.04);
+  transition:opacity .2s ease;
+}
+.clue-card.locked{
+  opacity:.64;
+  border-top-color:#b8c5d6;
+  background:#f8fafc;
+}
+.clue-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:4px;
+}
+.clue-head small{
+  font-size:12px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  color:var(--muted);
+}
+.clue-card h3{
+  margin:0 0 6px;
+  font-size:16px;
+  color:var(--navy);
+}
+.clue-card p{
+  margin:0;
+  font-size:14.5px;
+  color:#41556c;
+  line-height:1.45;
+}
+
+.tabs{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.tab{
+  cursor:pointer;
+  background:#fff;
+  border:1.5px solid var(--border);
+  border-radius:14px;
+  padding:10px 14px;
+  text-align:left;
+  color:var(--ink);
+  font:inherit;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.tab small{
+  font-size:11.5px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  color:var(--muted);
+}
+.tab span{
+  font-size:14.5px;
+  font-weight:700;
+}
+.tab[aria-selected="true"]{
+  background:var(--navy);
+  border-color:var(--navy);
+  color:#fff;
+}
+.tab[aria-selected="true"] small{color:#ffd978}
+.tab:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.panel{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:clamp(20px,3.2vw,34px);
+  box-shadow:0 6px 18px rgba(20,39,61,.05);
+}
+.panel[hidden]{display:none}
+.panel-kicker{
+  display:inline-block;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--amber);
+  background:#fff4e2;
+  padding:5px 11px;
+  border-radius:999px;
+  margin-bottom:8px;
+}
+.panel h2{
+  font:800 clamp(23px,3vw,30px)/1.18 Georgia,serif;
+  color:var(--navy);
+  margin:0 0 14px;
+}
+.story p{
+  margin:0 0 15px;
+  max-width:68ch;
+}
+.story p.dialogue{
+  padding-left:14px;
+  border-left:3px solid #d6e2f2;
+}
+
+.cuaderno{
+  margin-top:24px;
+  background:var(--gold-soft);
+  border:1.5px solid #eed79c;
+  border-radius:16px;
+  padding:18px 20px;
+}
+.cuaderno h3{
+  margin:0 0 6px;
+  font-size:17px;
+  color:#6b4a06;
+}
+.cuaderno label{
+  display:block;
+  font-size:15.5px;
+  color:#4c380c;
+  margin-bottom:10px;
+  font-weight:600;
+}
+.cuaderno textarea{
+  width:100%;
+  min-height:92px;
+  padding:12px 14px;
+  border:1.5px solid #d6be82;
+  border-radius:11px;
+  font:16px/1.5 inherit;
+  color:var(--ink);
+  background:#fff;
+  resize:vertical;
+}
+.save-status{
+  margin-top:6px;
+  font-size:13px;
+  color:#7a5a12;
+  font-weight:600;
+}
+
+.nav-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:22px;
+}
+
+/* Práctica formativa (10 retos) */
+.practice-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.score-pill{
+  font-size:15px;
+  font-weight:800;
+  color:var(--navy);
+  background:#eaf0fb;
+  padding:8px 14px;
+  border-radius:999px;
+}
+.q-box{
+  border:1.5px solid var(--border);
+  border-radius:16px;
+  padding:16px 18px;
+  margin:0 0 14px;
+  background:#fbfdff;
+}
+.q-box legend{
+  font-weight:800;
+  color:var(--navy);
+  font-size:16.5px;
+  padding:0 6px;
+}
+.q-hint{
+  margin:4px 0 10px;
+  font-size:14px;
+  color:var(--muted);
+}
+.opt{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:8px 10px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:16px;
+}
+.opt:hover{background:#eef4fc}
+.opt input{
+  margin-top:4px;
+  width:18px;
+  height:18px;
+  accent-color:var(--blue);
+  flex-shrink:0;
+}
+.q-select{
+  width:100%;
+  max-width:460px;
+  padding:10px 12px;
+  border:1.5px solid #bdd0e6;
+  border-radius:10px;
+  font:16px/1.4 inherit;
+  color:var(--ink);
+  background:#fff;
+  margin-top:6px;
+}
+.fb{
+  margin-top:10px;
+  padding:10px 13px;
+  border-radius:10px;
+  font-size:14.5px;
+  font-weight:600;
+  display:none;
+}
+.fb.ok{
+  display:block;
+  background:var(--green-bg);
+  color:var(--green);
+  border:1px solid #b8e4cc;
+}
+.fb.try{
+  display:block;
+  background:var(--warn-bg);
+  color:var(--warn);
+  border:1px solid #f2cfa3;
+}
+
+.notes-recap{
+  background:var(--gold-soft);
+  border:1.5px solid #eed79c;
+  border-radius:16px;
+  padding:18px 20px;
+  margin:18px 0;
+}
+.notes-recap h3{
+  margin:0 0 12px;
+  color:var(--navy);
+  font-size:18px;
+}
+.note-item{
+  margin-bottom:12px;
+  padding-bottom:10px;
+  border-bottom:1px dashed #e1cb8f;
+}
+.note-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
+.note-item strong{display:block;font-size:15px;color:#5a3f07;margin-bottom:3px}
+.note-item p{margin:0;font-size:15.5px;color:#3d4d61;white-space:pre-wrap}
+
+.dict{
+  margin-top:18px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:14px 18px;
+}
+.dict summary{
+  cursor:pointer;
+  font-weight:800;
+  color:var(--navy);
+  font-size:16px;
+}
+.dict-list{
+  margin:12px 0 0;
+  padding:0;
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:10px;
+}
+.dict-list li{
+  background:#f5f8fc;
+  padding:10px 12px;
+  border-radius:10px;
+  font-size:15px;
+}
+.dict-list b{color:var(--navy)}
+
+/* Modo Evaluación (lectura cerrada) */
+#examen{
+  max-width:1040px;
+  margin:0 auto;
+  padding:clamp(16px,3vw,30px);
+}
+#examen[hidden]{display:none}
+.exam-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:clamp(18px,3vw,28px);
+  box-shadow:0 8px 22px rgba(20,39,61,.08);
+}
+.exam-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.exam-head h2{
+  margin:0;
+  font:800 24px/1.2 Georgia,serif;
+  color:var(--navy);
+}
+.exam-notice{
+  background:#eef4fc;
+  border:1px solid #c9daf2;
+  color:var(--navy);
+  padding:14px 16px;
+  border-radius:12px;
+  font-size:15.5px;
+  margin-bottom:14px;
+}
+.exam-frame{
+  width:100%;
+  height:780px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:#fff;
+}
+.aviso-local{
+  display:none;
+  background:#fff4e6;
+  border:1px solid #f0c993;
+  color:#7a4308;
+  padding:10px 14px;
+  border-radius:12px;
+  font-size:14px;
+  margin-bottom:14px;
+}
+</style>
+</head>
+<body>
+<main id="expediente-main">
+  <div class="mast">
+    <span class="seal" aria-hidden="true">✦</span>
+    <span>Detectives de lectura</span>
+    <small>ESPAÑOL · 4.º GRADO · TRIMESTRE 1</small>
+    <a class="portal-link" href="https://vhiguera2026.github.io/detectives-lectura/">← Volver al portal</a>
+  </div>
+
+  <div class="aviso-local" id="aviso-local" role="status">
+    Este navegador bloqueó el guardado permanente; tus notas se conservarán mientras esta pestaña siga abierta.
+  </div>
+
+  <header class="hero">
+    <div>
+      <small>EXPEDIENTE DE CALLE BRISA · 4 CAPÍTULOS</small>
+      <h1>El misterio de las estrellas de Calle Brisa</h1>
+      <p>Durante tres mañanas seguidas aparecieron estrellas de papel amarillo en distintas puertas y alguien resolvió problemas del vecindario sin dejarse ver. Sigue cada pista con Diego, Emma y Nora.</p>
+      <button type="button" class="btn btn-gold" id="btn-hero-start">Abrir el expediente →</button>
+    </div>
+
+    <figure class="polaroid">
+      <svg viewBox="0 0 360 220" role="img" aria-label="Ilustración de Calle Brisa al atardecer con un farol, una banca de madera, la panadería La Espiga y estrellas de papel amarillo">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1b3c6e"/>
+            <stop offset="55%" stop-color="#3c669e"/>
+            <stop offset="100%" stop-color="#f2b872"/>
+          </linearGradient>
+          <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffe78a" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#ffe78a" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="360" height="220" fill="url(#sky)"/>
+        <!-- Panadería La Espiga -->
+        <rect x="20" y="72" width="122" height="106" rx="4" fill="#f7e7cf" stroke="#c8ab86" stroke-width="2"/>
+        <rect x="16" y="64" width="130" height="14" rx="3" fill="#8b4c2d"/>
+        <!-- Toldo panadería -->
+        <path d="M24 94 L138 94 L134 110 L28 110 Z" fill="#c95b3c"/>
+        <rect x="42" y="94" width="18" height="16" fill="#fff3e2"/>
+        <rect x="78" y="94" width="18" height="16" fill="#fff3e2"/>
+        <rect x="114" y="94" width="14" height="16" fill="#fff3e2"/>
+        <rect x="34" y="76" width="94" height="14" rx="2" fill="#fff8eb"/>
+        <text x="81" y="86.5" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-weight="700" fill="#5e3219">Panadería La Espiga</text>
+        <rect x="34" y="118" width="46" height="34" rx="3" fill="#ffe9b3" stroke="#9e6d43" stroke-width="2"/>
+        <rect x="92" y="118" width="34" height="60" rx="2" fill="#7a4c2d"/>
+        <circle cx="119" cy="149" r="2.5" fill="#f6c445"/>
+        <!-- Suelo plaza -->
+        <rect x="0" y="176" width="360" height="44" fill="#556b52"/>
+        <rect x="0" y="176" width="360" height="14" fill="#c4bdb0"/>
+        <!-- Farol -->
+        <circle cx="292" cy="64" r="42" fill="url(#lampGlow)"/>
+        <rect x="289" y="68" width="6" height="112" fill="#233347"/>
+        <rect x="283" y="172" width="18" height="8" rx="2" fill="#233347"/>
+        <polygon points="280,68 304,68 299,52 285,52" fill="#ffeb99" stroke="#233347" stroke-width="2"/>
+        <polygon points="278,52 306,52 292,42" fill="#233347"/>
+        <!-- Banca de madera -->
+        <rect x="164" y="144" width="102" height="10" rx="2" fill="#9c6438" stroke="#633c1e" stroke-width="1.5"/>
+        <rect x="164" y="158" width="102" height="8" rx="2" fill="#b37544" stroke="#633c1e" stroke-width="1.5"/>
+        <rect x="172" y="154" width="6" height="28" fill="#3a4554"/>
+        <rect x="252" y="154" width="6" height="28" fill="#3a4554"/>
+        <!-- Estrellas de papel amarillo -->
+        <polygon points="109,130 111.5,135 117,135.5 113,139 114,144.5 109,141.5 104,144.5 105,139 101,135.5 106.5,135" fill="#f6c445" stroke="#b57d0b" stroke-width="1"/>
+        <polygon points="215,138 218.5,145 226,146 220.5,151 222,158.5 215,154.5 208,158.5 209.5,151 204,146 211.5,145" fill="#ffd449" stroke="#b57d0b" stroke-width="1.2"/>
+        <polygon points="315,102 317.5,107 323,107.5 319,111 320,116.5 315,113.5 310,116.5 311,111 307,107.5 312.5,107" fill="#ffd449" stroke="#b57d0b" stroke-width="1"/>
+        <!-- Timbre plateado en el césped -->
+        <ellipse cx="188" cy="196" rx="8" ry="5" fill="#d9e2ec" stroke="#6b7c90" stroke-width="1.5"/>
+        <circle cx="188" cy="194" r="2" fill="#ffffff"/>
+      </svg>
+      <figcaption>Calle Brisa · La plaza y la panadería La Espiga</figcaption>
+    </figure>
+  </header>
+
+  <section class="progress-bar" aria-label="Progreso de lectura">
+    <strong>Mi investigación</strong>
+    <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="1" id="prog-track">
+      <div class="fill" id="prog-fill"></div>
+    </div>
+    <span class="progress-count" id="prog-count">1 de 4 capítulos leídos</span>
+  </section>
+
+  <h2 class="section-title">Mi tablero de pistas</h2>
+  <section class="board" id="clue-board" aria-label="Tablero de pistas">
+    <article class="clue-card" data-clue="1" style="--c:#254d95">
+      <div class="clue-head"><small>Capítulo 1</small><span aria-hidden="true">⭐</span></div>
+      <h3>Tres estrellas y tres pistas</h3>
+      <p>¿Qué tienen en común el timbre plateado, el polvo blanco y el pedazo de periódico?</p>
+    </article>
+    <article class="clue-card locked" data-clue="2" style="--c:#c97a16">
+      <div class="clue-head"><small>Capítulo 2</small><span aria-hidden="true">🔔</span></div>
+      <h3>Harina y timbre plateado</h3>
+      <p>Desbloquea este capítulo para conocer la pista de don Héctor y dos posibles dueños del timbre.</p>
+    </article>
+    <article class="clue-card locked" data-clue="3" style="--c:#6c4ab6">
+      <div class="clue-head"><small>Capítulo 3</small><span aria-hidden="true">📋</span></div>
+      <h3>El tablero de avisos</h3>
+      <p>Desbloquea este capítulo para descubrir cómo sabían qué necesitaba cada vecino.</p>
+    </article>
+    <article class="clue-card locked" data-clue="4" style="--c:#1f7a4c">
+      <div class="clue-head"><small>Capítulo 4</small><span aria-hidden="true">🤝</span></div>
+      <h3>La Brigada Estrella</h3>
+      <p>Desbloquea este capítulo para conocer quiénes eran y por qué ayudaban en secreto.</p>
+    </article>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="Capítulos y actividades">
+    <button type="button" class="tab" role="tab" id="t1" data-panel="p1" aria-selected="true">
+      <small>Capítulo 1</small><span>Tres estrellas</span>
+    </button>
+    <button type="button" class="tab" role="tab" id="t2" data-panel="p2" aria-selected="false" disabled>
+      <small>Capítulo 2</small><span>Polvo y timbre</span>
+    </button>
+    <button type="button" class="tab" role="tab" id="t3" data-panel="p3" aria-selected="false" disabled>
+      <small>Capítulo 3</small><span>El tablero</span>
+    </button>
+    <button type="button" class="tab" role="tab" id="t4" data-panel="p4" aria-selected="false" disabled>
+      <small>Capítulo 4</small><span>Brigada Estrella</span>
+    </button>
+    <button type="button" class="tab" role="tab" id="t5" data-panel="p5" aria-selected="false" disabled>
+      <small>Práctica</small><span>10 retos</span>
+    </button>
+    <button type="button" class="tab" role="tab" id="t6" data-panel="p6" aria-selected="false" disabled>
+      <small>Evaluación</small><span>Resolver el caso</span>
+    </button>
+  </nav>
+
+  <!-- CAPÍTULO 1 -->
+  <section class="panel" id="p1" role="tabpanel" aria-labelledby="t1">
+    <span class="panel-kicker">Capítulo 1 de 4</span>
+    <h2>Tres mañanas, tres estrellas</h2>
+    <div class="story">
+      <p>En Calle Brisa casi nunca pasaba nada fuera de lo común. Las casas tenían jardines pequeños, en la esquina estaba la panadería <em>La Espiga</em> y al final de la calle había una pequeña plaza con bancas de madera.</p>
+      <p>Sin embargo, esa semana algo misterioso llamó la atención de Diego, Emma y Nora. El lunes por la mañana, la señora Clara encontró sus pesadas macetas movidas bajo techo, justo antes de una tormenta, con una estrella de papel amarillo pegada en la puerta. El martes, la banca rota de la plaza amaneció arreglada con clavos nuevos y otra estrella amarilla en el respaldo. Y el miércoles, el señor Julio —que tenía un pie lastimado y no podía caminar bien— encontró una bolsa de pan tibio en su entrada, marcada con una tercera estrella.</p>
+      <p class="dialogue">—¿Quién está haciendo esto sin que nadie lo vea? —preguntó Emma mientras caminaban hacia la plaza.</p>
+      <p>Al llegar a la banca recién arreglada, Nora señaló el suelo con sorpresa. Entre el césped brillaba un timbre plateado que parecía haberse soltado de una bicicleta. Sobre la madera de la banca había un rastro fino de polvo blanco, y atrapado debajo de una pata estaba el pedazo doblado de una hoja de periódico.</p>
+      <p class="dialogue">—Esto ya es un caso real —dijo Diego guardando las pistas—. Vamos a descubrir quién deja las estrellas amarillas.</p>
+    </div>
+
+    <div class="cuaderno">
+      <h3>📓 Mi cuaderno de detective · Nota 1</h3>
+      <label for="nota-1">¿Cuál es tu primera idea sobre quién está dejando las estrellas amarillas? ¿Qué pista te parece más útil y por qué?</label>
+      <textarea id="nota-1" data-note="0" placeholder="Escribe aquí tu hipótesis del capítulo 1..."></textarea>
+      <div class="save-status" id="save-0">Tus notas se guardan solas en tu Chromebook.</div>
+    </div>
+
+    <div class="nav-row">
+      <span></span>
+      <button type="button" class="btn btn-primary" data-unlock="2">Continuar al Capítulo 2 →</button>
+    </div>
+  </section>
+
+  <!-- CAPÍTULO 2 -->
+  <section class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+    <span class="panel-kicker">Capítulo 2 de 4</span>
+    <h2>Polvo blanco y un timbre sin dueño</h2>
+    <div class="story">
+      <p>La primera pista llevó a los tres amigos directo a la panadería <em>La Espiga</em>. Al entrar, el olor a pan recién horneado llenaba todo el lugar. Diego mostró el rastro de polvo blanco que había visto en la banca.</p>
+      <p class="dialogue">—Eso parece harina —dijo don Héctor con una sonrisa tranquila mientras se limpiaba las manos en el delantal.</p>
+      <p class="dialogue">—Don Héctor, ¿usted le dio pan a alguien ayer por la tarde? —preguntó Emma.</p>
+      <p>El panadero soltó una risa suave.</p>
+      <p class="dialogue">—Sí, regalé una bolsa de pan fresco para un vecino que la necesitaba. Quien vino a buscarla apoyó el brazo en mi mesa llena de harina. Pero hice una promesa y no puedo decir su nombre. Solo les daré una pista: antes del atardecer, esa persona siempre pasa por el tablero de avisos de la plaza.</p>
+      <p>Al salir, los niños revisaron la segunda pista: el timbre plateado.</p>
+      <p class="dialogue">—En toda Calle Brisa solo hay dos personas que usan timbres plateados así —dijo Nora—: Martín, el chico que reparte periódicos en bicicleta muy temprano, y doña Rosa, que anda en su triciclo con canasta.</p>
+    </div>
+
+    <div class="cuaderno">
+      <h3>📓 Mi cuaderno de detective · Nota 2</h3>
+      <label for="nota-2">Con lo que dijo don Héctor y la pista del timbre plateado, ¿de quién sospechas ahora: de Martín, de doña Rosa o de los dos? Explica por qué.</label>
+      <textarea id="nota-2" data-note="1" placeholder="Anota cómo cambió tu sospecha en el capítulo 2..."></textarea>
+      <div class="save-status" id="save-1">Tus notas se guardan solas en tu Chromebook.</div>
+    </div>
+
+    <div class="nav-row">
+      <button type="button" class="btn btn-soft" data-goto="p1">← Capítulo 1</button>
+      <button type="button" class="btn btn-primary" data-unlock="3">Continuar al Capítulo 3 →</button>
+    </div>
+  </section>
+
+  <!-- CAPÍTULO 3 -->
+  <section class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+    <span class="panel-kicker">Capítulo 3 de 4</span>
+    <h2>El secreto del tablero de avisos</h2>
+    <div class="story">
+      <p>Los tres amigos corrieron a la plaza y revisaron el tablero de avisos del vecindario. Allí los vecinos solían colgar mensajes sobre mascotas perdidas o actividades de la comunidad. Pero esa tarde notaron algo nuevo: en una esquina colgaba una libreta pequeña con notas escritas por varias personas, y tres de ellas tenían un pequeño dibujo de estrella al lado.</p>
+      <p>Una nota decía: <em>«La banca del parque está floja»</em>. Otra decía: <em>«El señor Julio se lastimó el pie»</em>.</p>
+      <p>Entonces Diego desdobló el pedazo de periódico que había encontrado debajo de la banca. En una esquina tenía una pequeña lista de direcciones escritas con lápiz, y detrás se veía el borde recortado de una estrella amarilla.</p>
+      <p class="dialogue">—¡Alguien recorta las estrellas de anuncios viejos y revisa esta libreta! —susurró Emma.</p>
+      <p>Como ya casi oscurecía, los tres amigos se sentaron en silencio cerca de los árboles de la plaza para observar. Minutos después, una bicicleta se acercó sin hacer ruido. Le faltaba el timbre en el manubrio. Era Martín, con una caja pequeña de herramientas en su mochila. Detrás de él llegó doña Rosa en su triciclo, con una canasta llena de estrellas de papel amarillo.</p>
+    </div>
+
+    <div class="cuaderno">
+      <h3>📓 Mi cuaderno de detective · Nota 3</h3>
+      <label for="nota-3">¡Ya sabemos quiénes son! Antes de leer el final, ¿por qué crees que Martín y doña Rosa están haciendo todo esto en secreto?</label>
+      <textarea id="nota-3" data-note="2" placeholder="Escribe tu predicción antes del capítulo final..."></textarea>
+      <div class="save-status" id="save-2">Tus notas se guardan solas en tu Chromebook.</div>
+    </div>
+
+    <div class="nav-row">
+      <button type="button" class="btn btn-soft" data-goto="p2">← Capítulo 2</button>
+      <button type="button" class="btn btn-primary" data-unlock="4">Continuar al Capítulo 4 →</button>
+    </div>
+  </section>
+
+  <!-- CAPÍTULO 4 -->
+  <section class="panel" id="p4" role="tabpanel" aria-labelledby="t4" hidden>
+    <span class="panel-kicker">Capítulo 4 de 4</span>
+    <h2>La Brigada Estrella</h2>
+    <div class="story">
+      <p>Diego, Emma y Nora salieron de entre los árboles con el timbre plateado en la mano. Martín se detuvo sorprendido y luego soltó una sonrisa al ver su timbre.</p>
+      <p class="dialogue">—Creo que nos atraparon, doña Rosa —dijo riendo.</p>
+      <p class="dialogue">—No queríamos asustarlos —explicó Diego—. Solo queríamos saber por qué hacían todo esto en secreto.</p>
+      <p>Doña Rosa se acomodó los lentes y les contó la historia. Cuando Martín se mudó a Calle Brisa el año pasado, no conocía a casi nadie. Un día ayudó a doña Rosa a arreglar la rueda de su triciclo y pronto se hicieron grandes amigos. Juntos decidieron crear un equipo secreto al que llamaron <em>La Brigada Estrella</em>.</p>
+      <p class="dialogue">—Cada mañana, cuando reparto periódicos, veo si algún vecino necesita una mano —contó Martín—. Luego revisamos la libreta de la plaza, pedimos apoyo a don Héctor cuando hace falta y ayudamos sin hacer ruido.</p>
+      <p class="dialogue">—¿Y por qué no dicen que fueron ustedes? —preguntó Nora.</p>
+      <p class="dialogue">—Porque cuando ayudas en secreto, nadie siente pena ni cree que te debe un favor —respondió doña Rosa—. La estrella amarilla solo sirve para recordarles que en esta calle siempre hay alguien pendiente de ellos.</p>
+      <p>Diego, Emma y Nora se miraron emocionados. Esa noche, los cinco se sentaron en la banca arreglada de la plaza a doblar nuevas estrellas amarillas. Desde entonces, Calle Brisa siguió despertando con sorpresas, pero ahora con tres detectives más en el equipo.</p>
+    </div>
+
+    <div class="cuaderno">
+      <h3>📓 Mi cuaderno de detective · Nota 4</h3>
+      <label for="nota-4">¿Cuál crees que es la idea central de esta historia y qué enseñanza te deja para tu vida diaria?</label>
+      <textarea id="nota-4" data-note="3" placeholder="Escribe la idea central y lo que aprendiste al cerrar el caso..."></textarea>
+      <div class="save-status" id="save-3">Tus notas se guardan solas en tu Chromebook.</div>
+    </div>
+
+    <div class="nav-row">
+      <button type="button" class="btn btn-soft" data-goto="p3">← Capítulo 3</button>
+      <button type="button" class="btn btn-primary" data-unlock="5">Ir a los 10 retos de práctica →</button>
+    </div>
+  </section>
+
+  <!-- PRÁCTICA FORMATIVA (10 PREGUNTAS) -->
+  <section class="panel" id="p5" role="tabpanel" aria-labelledby="t5" hidden>
+    <div class="practice-header">
+      <div>
+        <span class="panel-kicker">Práctica sin nota · 10 retos</span>
+        <h2>Entrena tu mente de detective</h2>
+      </div>
+      <span class="score-pill" id="practice-score" aria-live="polite">0 de 10 correctas</span>
+    </div>
+    <p style="margin-top:0;color:var(--muted)">Responde las 10 preguntas para comprobar si entendiste cada pista, el orden de los hechos y la idea central antes de pasar a la evaluación.</p>
+
+    <form id="practice-form">
+      <!-- 1. Opción múltiple -->
+      <fieldset class="q-box" data-qid="q1" data-type="radio" data-answer="b">
+        <legend>1. ¿Qué ocurrió el lunes por la mañana en la casa de la señora Clara?</legend>
+        <label class="opt"><input type="radio" name="q1" value="a"> Alguien le dejó una bolsa de pan tibio en la entrada.</label>
+        <label class="opt"><input type="radio" name="q1" value="b"> Sus pesadas macetas aparecieron bajo techo antes de una tormenta, con una estrella amarilla.</label>
+        <label class="opt"><input type="radio" name="q1" value="c"> Alguien pintó la puerta de su casa de color amarillo.</label>
+        <div class="fb" id="fb-q1"></div>
+      </fieldset>
+
+      <!-- 2. Casillas (múltiples respuestas) -->
+      <fieldset class="q-box" data-qid="q2" data-type="checkbox" data-answer="a,c,d">
+        <legend>2. ¿Qué TRES pistas encontraron los amigos cerca de la banca arreglada en el Capítulo 1?</legend>
+        <p class="q-hint">Marca las tres opciones correctas.</p>
+        <label class="opt"><input type="checkbox" name="q2" value="a"> Un timbre plateado de bicicleta en el césped.</label>
+        <label class="opt"><input type="checkbox" name="q2" value="b"> Una bufanda azul olvidada en el respaldo.</label>
+        <label class="opt"><input type="checkbox" name="q2" value="c"> Un rastro fino de polvo blanco sobre la madera.</label>
+        <label class="opt"><input type="checkbox" name="q2" value="d"> Un pedazo doblado de una hoja de periódico.</label>
+        <div class="fb" id="fb-q2"></div>
+      </fieldset>
+
+      <!-- 3. Verdadero o Falso -->
+      <fieldset class="q-box" data-qid="q3" data-type="radio" data-answer="f">
+        <legend>3. Verdadero o Falso: Don Héctor les dijo enseguida a los niños el nombre de la persona que pasó por pan.</legend>
+        <label class="opt"><input type="radio" name="q3" value="v"> Verdadero</label>
+        <label class="opt"><input type="radio" name="q3" value="f"> Falso</label>
+        <div class="fb" id="fb-q3"></div>
+      </fieldset>
+
+      <!-- 4. Lista desplegable -->
+      <fieldset class="q-box" data-qid="q4" data-type="select" data-answer="harina">
+        <legend>4. ¿Qué era en realidad el polvo blanco que había sobre la banca de la plaza?</legend>
+        <select class="q-select" name="q4" aria-label="Respuesta pregunta 4">
+          <option value="">Elige una respuesta...</option>
+          <option value="tiza">Polvo de tiza escolar</option>
+          <option value="harina">Harina de la mesa de la panadería La Espiga</option>
+          <option value="arena">Arena traída desde la playa</option>
+          <option value="yeso">Polvo de yeso de una pared</option>
+        </select>
+        <div class="fb" id="fb-q4"></div>
+      </fieldset>
+
+      <!-- 5. Opción múltiple -->
+      <fieldset class="q-box" data-qid="q5" data-type="radio" data-answer="c">
+        <legend>5. ¿Por qué don Héctor les recomendó revisar el tablero de avisos de la plaza?</legend>
+        <label class="opt"><input type="radio" name="q5" value="a"> Porque allí estaba pegada la receta del pan.</label>
+        <label class="opt"><input type="radio" name="q5" value="b"> Porque el señor Julio había dejado su dirección ahí.</label>
+        <label class="opt"><input type="radio" name="q5" value="c"> Porque la persona que buscaban siempre pasaba a revisarlo antes del atardecer.</label>
+        <div class="fb" id="fb-q5"></div>
+      </fieldset>
+
+      <!-- 6. Lista desplegable -->
+      <fieldset class="q-box" data-qid="q6" data-type="select" data-answer="martin">
+        <legend>6. ¿Cómo comprobaron Diego, Emma y Nora que el timbre plateado pertenecía a Martín?</legend>
+        <select class="q-select" name="q6" aria-label="Respuesta pregunta 6">
+          <option value="">Elige una respuesta...</option>
+          <option value="iniciales">El timbre tenía grabadas las iniciales de Martín.</option>
+          <option value="martin">Vieron que a la bicicleta de Martín le faltaba el timbre en el manubrio.</option>
+          <option value="hector">Don Héctor les enseñó una foto de la bicicleta.</option>
+        </select>
+        <div class="fb" id="fb-q6"></div>
+      </fieldset>
+
+      <!-- 7. Opción múltiple -->
+      <fieldset class="q-box" data-qid="q7" data-type="radio" data-answer="a">
+        <legend>7. ¿Cómo sabían Martín y doña Rosa qué necesitaba cada vecino de Calle Brisa?</legend>
+        <label class="opt"><input type="radio" name="q7" value="a"> Martín observaba la calle al repartir periódicos y además revisaban la libreta colgada en el tablero de la plaza.</label>
+        <label class="opt"><input type="radio" name="q7" value="b"> Tocaban puerta por puerta cada domingo por la noche.</label>
+        <label class="opt"><input type="radio" name="q7" value="c"> Los niños del vecindario les enviaban correos electrónicos.</label>
+        <div class="fb" id="fb-q7"></div>
+      </fieldset>
+
+      <!-- 8. Verdadero o Falso -->
+      <fieldset class="q-box" data-qid="q8" data-type="radio" data-answer="v">
+        <legend>8. Verdadero o Falso: Martín y doña Rosa se hicieron amigos cuando él la ayudó a arreglar la rueda de su triciclo.</legend>
+        <label class="opt"><input type="radio" name="q8" value="v"> Verdadero</label>
+        <label class="opt"><input type="radio" name="q8" value="f"> Falso</label>
+        <div class="fb" id="fb-q8"></div>
+      </fieldset>
+
+      <!-- 9. Opción múltiple (Motivo) -->
+      <fieldset class="q-box" data-qid="q9" data-type="radio" data-answer="b">
+        <legend>9. ¿Por qué <em>La Brigada Estrella</em> prefería ayudar en secreto?</legend>
+        <label class="opt"><input type="radio" name="q9" value="a"> Porque tenían prohibido entrar a la plaza de noche.</label>
+        <label class="opt"><input type="radio" name="q9" value="b"> Para que ningún vecino sintiera pena ni creyera que les debía un favor.</label>
+        <label class="opt"><input type="radio" name="q9" value="c"> Porque querían ganar un premio secreto de la panadería.</label>
+        <div class="fb" id="fb-q9"></div>
+      </fieldset>
+
+      <!-- 10. Opción múltiple (Idea central / Main Idea) -->
+      <fieldset class="q-box" data-qid="q10" data-type="radio" data-answer="c">
+        <legend>10. ¿Cuál es la idea central (<em>main idea</em>) de toda la historia?</legend>
+        <label class="opt"><input type="radio" name="q10" value="a"> Es peligroso perder el timbre de una bicicleta en el parque.</label>
+        <label class="opt"><input type="radio" name="q10" value="b"> Las panaderías siempre deben regalar pan a sus vecinos los miércoles.</label>
+        <label class="opt"><input type="radio" name="q10" value="c"> Las pequeñas acciones de ayuda hechas con atención y generosidad fortalecen a toda una comunidad.</label>
+        <div class="fb" id="fb-q10"></div>
+      </fieldset>
+
+      <div class="nav-row">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn-primary" id="btn-check-practice">Comprobar mis 10 respuestas</button>
+          <button type="button" class="btn btn-soft" id="btn-reset-practice">Reiniciar práctica</button>
+        </div>
+        <button type="button" class="btn btn-gold" data-unlock="6">Pasar a la Evaluación →</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- EVALUACIÓN -->
+  <section class="panel" id="p6" role="tabpanel" aria-labelledby="t6" hidden>
+    <span class="panel-kicker">Cierre del expediente</span>
+    <h2>¿Listo para resolver el caso?</h2>
+    <p>Ya reuniste las cuatro pistas y entrenaste con los 10 retos. Puedes repasar tus notas y el cuento una última vez. Al pulsar <strong>«Empezar la evaluación»</strong>, se cerrará el expediente y se abrirá tu formulario sumativo (100 puntos).</p>
+
+    <div class="notes-recap" aria-label="Resumen de tus notas">
+      <h3>📓 Mis notas del caso</h3>
+      <div class="note-item">
+        <strong>1. Mi primera idea (Capítulo 1)</strong>
+        <p id="recap-0">Todavía no has escrito una nota en este capítulo.</p>
+      </div>
+      <div class="note-item">
+        <strong>2. Sospechas tras la panadería (Capítulo 2)</strong>
+        <p id="recap-1">Todavía no has escrito una nota en este capítulo.</p>
+      </div>
+      <div class="note-item">
+        <strong>3. Mi predicción antes del final (Capítulo 3)</strong>
+        <p id="recap-2">Todavía no has escrito una nota en este capítulo.</p>
+      </div>
+      <div class="note-item">
+        <strong>4. Idea central y enseñanza (Capítulo 4)</strong>
+        <p id="recap-3">Todavía no has escrito una nota en este capítulo.</p>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button type="button" class="btn btn-soft" data-goto="p1">Repasar la lectura</button>
+      <button type="button" class="btn btn-gold" id="btn-start-exam">Empezar la evaluación →</button>
+    </div>
+  </section>
+
+  <!-- DICCIONARIO DEL CASO -->
+  <details class="dict">
+    <summary>📖 Diccionario del caso (6 palabras clave)</summary>
+    <ul class="dict-list">
+      <li><b>Vecindario:</b> Grupo de casas, calles y personas que viven cerca unas de otras.</li>
+      <li><b>Macetas:</b> Recipientes con tierra donde se siembran flores o plantas.</li>
+      <li><b>Delantal:</b> Prenda que se usa sobre la ropa para no mancharse al cocinar o trabajar.</li>
+      <li><b>Manubrio:</b> Barra que se sostiene con las manos para dirigir una bicicleta o triciclo.</li>
+      <li><b>Jubilada:</b> Persona que ya dejó de trabajar después de muchos años de servicio.</li>
+      <li><b>Generosidad:</b> Actitud de compartir y ayudar a los demás sin esperar algo a cambio.</li>
+    </ul>
+  </details>
+</main>
+
+<!-- PANTALLA DE EVALUACIÓN (LECTURA BLOQUEADA) -->
+<section id="examen" hidden aria-label="Evaluación sumativa de comprensión lectora">
+  <div class="exam-card">
+    <div class="exam-head">
+      <h2>Evaluación · El misterio de las estrellas de Calle Brisa</h2>
+    </div>
+    <div class="exam-notice" id="exam-notice">
+      El expediente de lectura quedó cerrado para que completes tu evaluación sumativa (100 puntos). Lee cada pregunta con calma antes de enviar.
+    </div>
+    <iframe class="exam-frame" id="exam-frame" title="Evaluación sumativa de comprensión lectora" hidden>Cargando evaluación…</iframe>
+  </div>
+</section>
+
+<script>
+/* ============================================================================
+   CONFIGURACIÓN DEL FORMULARIO DE GOOGLE FORMS
+   Cuando ejecutes crear_evaluacion_4to_calle_brisa.js en Apps Script,
+   pega aquí abajo el enlace publicado del formulario (el que termina en /viewform).
+   ============================================================================ */
+const URL_FORMULARIO = 'https://docs.google.com/forms/d/e/1FAIpQLSfiFJpU4aKZxI21ktsuPzmR2puoSV_uRUF7DqRbWv30yz64Fw/viewform?usp=header';
+
+(function(){
+  const CLAVE_BASE = 'mda-calle-brisa-4-v1';
+  const CLAVE_AVANCE = CLAVE_BASE + '-avance';
+  const CLAVE_NOTAS = CLAVE_BASE + '-notas';
+  const CLAVE_EXAMEN = CLAVE_BASE + '-examen';
+
+  const avisoLocal = document.getElementById('aviso-local');
+
+  function leer(clave){
+    try{
+      const v = localStorage.getItem(clave);
+      if(v !== null) return v;
+    }catch{
+      avisoLocal.style.display = 'block';
+    }
+    try{ return sessionStorage.getItem(clave); }catch{ return null; }
+  }
+
+  function guardar(clave, valor){
+    try{
+      localStorage.setItem(clave, valor);
+    }catch{
+      avisoLocal.style.display = 'block';
+      try{ sessionStorage.setItem(clave, valor); }catch{}
+    }
+  }
+
+  const estado = {
+    maxUnlocked: 1,
+    activePanel: 'p1'
+  };
+
+  try{
+    const prev = JSON.parse(leer(CLAVE_AVANCE) || 'null');
+    if(prev && typeof prev.maxUnlocked === 'number'){
+      estado.maxUnlocked = Math.min(6, Math.max(1, prev.maxUnlocked));
+    }
+    if(prev && typeof prev.activePanel === 'string' && document.getElementById(prev.activePanel)){
+      estado.activePanel = prev.activePanel;
+    }
+  }catch{}
+
+  const notas = ['', '', '', ''];
+  try{
+    const prevNotas = JSON.parse(leer(CLAVE_NOTAS) || 'null');
+    if(Array.isArray(prevNotas)){
+      for(let i = 0; i < 4; i++) notas[i] = String(prevNotas[i] || '');
+    }
+  }catch{}
+
+  const mainEl = document.getElementById('expediente-main');
+  const examenEl = document.getElementById('examen');
+  const examFrame = document.getElementById('exam-frame');
+  const examNotice = document.getElementById('exam-notice');
+  const tabs = Array.from(document.querySelectorAll('.tab'));
+  const panels = Array.from(document.querySelectorAll('.panel'));
+  const clueCards = Array.from(document.querySelectorAll('.clue-card'));
+  const progFill = document.getElementById('prog-fill');
+  const progTrack = document.getElementById('prog-track');
+  const progCount = document.getElementById('prog-count');
+  const heroBtn = document.getElementById('btn-hero-start');
+
+  const clueUnlockedText = {
+    2: 'Don Héctor confirmó que el polvo era harina; solo Martín y doña Rosa usan timbres plateados.',
+    3: 'La libreta de la plaza tenía estrellas en las notas, y Martín llegó sin timbre junto a doña Rosa.',
+    4: 'Martín y doña Rosa crearon La Brigada Estrella para ayudar en secreto y fortalecer su calle.'
+  };
+
+  function persistState(){
+    guardar(CLAVE_AVANCE, JSON.stringify(estado));
+  }
+
+  function updateUI(){
+    const readChapters = Math.min(4, estado.maxUnlocked);
+    progFill.style.width = (readChapters / 4 * 100) + '%';
+    progTrack.setAttribute('aria-valuenow', String(readChapters));
+    progCount.textContent = readChapters + ' de 4 capítulos leídos';
+    heroBtn.textContent = estado.maxUnlocked > 1 ? 'Volver al expediente →' : 'Abrir el expediente →';
+
+    clueCards.forEach(card => {
+      const n = Number(card.dataset.clue);
+      if(n <= estado.maxUnlocked){
+        card.classList.remove('locked');
+        if(clueUnlockedText[n]){
+          card.querySelector('p').textContent = clueUnlockedText[n];
+        }
+      }
+    });
+
+    tabs.forEach((tab, idx) => {
+      const num = idx + 1;
+      tab.disabled = num > estado.maxUnlocked;
+      tab.setAttribute('aria-selected', String(tab.dataset.panel === estado.activePanel));
+    });
+
+    panels.forEach(p => {
+      p.hidden = p.id !== estado.activePanel;
+    });
+
+    for(let i = 0; i < 4; i++){
+      const r = document.getElementById('recap-' + i);
+      if(r){
+        r.textContent = notas[i].trim() ? notas[i].trim() : 'Todavía no has escrito una nota en este capítulo.';
+      }
+    }
+  }
+
+  function goToPanel(panelId, scrollToPanel){
+    const tabIdx = tabs.findIndex(t => t.dataset.panel === panelId);
+    if(tabIdx === -1 || tabIdx + 1 > estado.maxUnlocked) return;
+    estado.activePanel = panelId;
+    persistState();
+    updateUI();
+    if(scrollToPanel){
+      const target = document.getElementById(panelId);
+      if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => goToPanel(tab.dataset.panel, false));
+  });
+
+  document.querySelectorAll('[data-unlock]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const nextStep = Number(btn.dataset.unlock);
+      if(nextStep > estado.maxUnlocked) estado.maxUnlocked = nextStep;
+      goToPanel('p' + nextStep, true);
+    });
+  });
+
+  document.querySelectorAll('[data-goto]').forEach(btn => {
+    btn.addEventListener('click', () => goToPanel(btn.dataset.goto, true));
+  });
+
+  heroBtn.addEventListener('click', () => {
+    const activeEl = document.getElementById(estado.activePanel);
+    if(activeEl) activeEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // Cuaderno de detective (4 notas)
+  document.querySelectorAll('[data-note]').forEach(ta => {
+    const idx = Number(ta.dataset.note);
+    ta.value = notas[idx];
+    const statusEl = document.getElementById('save-' + idx);
+    ta.addEventListener('input', () => {
+      notas[idx] = ta.value;
+      guardar(CLAVE_NOTAS, JSON.stringify(notas));
+      if(statusEl) statusEl.textContent = 'Nota guardada automáticamente ✓';
+      const recap = document.getElementById('recap-' + idx);
+      if(recap){
+        recap.textContent = notas[idx].trim() ? notas[idx].trim() : 'Todavía no has escrito una nota en este capítulo.';
+      }
+    });
+  });
+
+  // Práctica formativa (10 retos)
+  const feedbackMap = {
+    q1: {
+      ok: '¡Exacto! El lunes la señora Clara encontró sus macetas bajo techo antes de la tormenta.',
+      try: 'Revisa el Capítulo 1: el lunes ocurrió lo de las macetas de la señora Clara.'
+    },
+    q2: {
+      ok: '¡Muy bien! Encontraron el timbre plateado, el polvo blanco y el pedazo doblado de periódico.',
+      try: 'Marca exactamente las tres pistas del Capítulo 1: timbre plateado, polvo blanco y hoja de periódico.'
+    },
+    q3: {
+      ok: '¡Correcto! Don Héctor había hecho una promesa y solo les dio la pista del tablero de avisos.',
+      try: 'Es falso: don Héctor dijo que hizo una promesa y no podía revelar el nombre.'
+    },
+    q4: {
+      ok: '¡Bien observado! Era harina de la mesa de trabajo de la panadería La Espiga.',
+      try: 'Vuelve al Capítulo 2: don Héctor explicó qué era ese polvo blanco.'
+    },
+    q5: {
+      ok: '¡Exacto! Les dijo que esa persona siempre pasaba por el tablero antes del atardecer.',
+      try: 'Revisa la pista que dio don Héctor en el Capítulo 2.'
+    },
+    q6: {
+      ok: '¡Excelente observación! Al verlo llegar en bicicleta notaron que le faltaba el timbre en el manubrio.',
+      try: 'Fíjate en el final del Capítulo 3 cuando la bicicleta se acercó a la plaza.'
+    },
+    q7: {
+      ok: '¡Correcto! Combinaban lo que Martín veía en las mañanas con las notas de la libreta del tablero.',
+      try: 'Revisa los Capítulos 3 y 4: tenían dos formas muy atentas de enterarse.'
+    },
+    q8: {
+      ok: '¡Verdadero! Así nació su amistad y después crearon La Brigada Estrella.',
+      try: 'Vuelve al Capítulo 4: doña Rosa contó cómo se hicieron amigos.'
+    },
+    q9: {
+      ok: '¡Muy bien! Querían ayudar sin que nadie sintiera pena ni obligación de devolver un favor.',
+      try: 'Lee la respuesta de doña Rosa a la pregunta de Nora en el Capítulo 4.'
+    },
+    q10: {
+      ok: '¡Bravo, detective! Esa es la idea central que resume toda la historia de Calle Brisa.',
+      try: 'Piensa en el mensaje más grande de toda la historia, no solo en un detalle pequeño.'
+    }
+  };
+
+  const practiceScoreEl = document.getElementById('practice-score');
+  const practiceForm = document.getElementById('practice-form');
+
+  document.getElementById('btn-check-practice').addEventListener('click', () => {
+    let correctas = 0;
+    const boxes = Array.from(practiceForm.querySelectorAll('.q-box'));
+    boxes.forEach(box => {
+      const qid = box.dataset.qid;
+      const type = box.dataset.type;
+      const expected = box.dataset.answer;
+      const fbEl = document.getElementById('fb-' + qid);
+      let isOk = false;
+
+      if(type === 'radio'){
+        const checked = box.querySelector('input[type="radio"]:checked');
+        isOk = Boolean(checked && checked.value === expected);
+      }else if(type === 'select'){
+        const sel = box.querySelector('select');
+        isOk = Boolean(sel && sel.value === expected);
+      }else if(type === 'checkbox'){
+        const checkedVals = Array.from(box.querySelectorAll('input[type="checkbox"]:checked'))
+          .map(i => i.value)
+          .sort()
+          .join(',');
+        isOk = checkedVals === expected.split(',').sort().join(',');
+      }
+
+      if(isOk){
+        correctas++;
+        fbEl.className = 'fb ok';
+        fbEl.textContent = feedbackMap[qid].ok;
+      }else{
+        fbEl.className = 'fb try';
+        fbEl.textContent = feedbackMap[qid].try;
+      }
+    });
+    practiceScoreEl.textContent = correctas + ' de 10 correctas';
+  });
+
+  document.getElementById('btn-reset-practice').addEventListener('click', () => {
+    practiceForm.reset();
+    practiceForm.querySelectorAll('.fb').forEach(el => {
+      el.className = 'fb';
+      el.textContent = '';
+    });
+    practiceScoreEl.textContent = '0 de 10 correctas';
+  });
+
+  // Modo evaluación con bloqueo de lectura
+  function abrirModoExamen(){
+    mainEl.hidden = true;
+    examenEl.hidden = false;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+
+    if(URL_FORMULARIO && URL_FORMULARIO.trim()){
+      const embedUrl = URL_FORMULARIO.includes('embedded=true')
+        ? URL_FORMULARIO
+        : URL_FORMULARIO + (URL_FORMULARIO.includes('?') ? '&' : '?') + 'embedded=true';
+      examFrame.src = embedUrl;
+      examFrame.hidden = false;
+    }else{
+      examFrame.hidden = true;
+      examNotice.innerHTML = '<strong>Formulario pendiente de enlazar:</strong> Ejecuta el archivo <code>crear_evaluacion_4to_calle_brisa.js</code> en Google Apps Script y pega el enlace del formulario en <code>URL_FORMULARIO</code> (o pásamelo y te lo dejo conectado).';
+    }
+  }
+
+  document.getElementById('btn-start-exam').addEventListener('click', () => {
+    guardar(CLAVE_EXAMEN, '1');
+    abrirModoExamen();
+  });
+
+  if(leer(CLAVE_EXAMEN) === '1'){
+    abrirModoExamen();
+  }else{
+    updateUI();
+  }
+})();
+</script>
+</body>
+</html>
